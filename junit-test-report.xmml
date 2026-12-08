@@ -1,0 +1,11 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="1.7701710000000894">
+<testsuite name="Chapter06\11_Mock_From_HAR_File.spec.ts" timestamp="2026-12-06T16:16:18.656Z" hostname="Google Chrome" tests="1" failures="0" skipped="0" time="0.592" errors="0">
+<testcase name="Mock API from HAR file in playwright" classname="Chapter06\11_Mock_From_HAR_File.spec.ts" time="0.592">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\Chapter06-11_Mock_From_HAR-faa3f-from-HAR-file-in-playwright-Google-Chrome\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

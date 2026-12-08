@@ -1,0 +1,21 @@
+POST API Response : {
+  "bookingid": 4934,
+  "booking": {
+    "firstname": "Alexandrine",
+    "lastname": "Legros",
+    "totalprice": 3283,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2025-01-25",
+      "checkout": "2025-01-27"
+    },
+    "additionalneeds": "breakfast"
+  }
+}
+Booking Id : 4934
+GET API Response : [
+  {
+    "bookingid": 4934
+  }
+]
+Token : 183769bb7b10e93

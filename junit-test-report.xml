@@ -1,0 +1,37 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="26.355051">
+<testsuite name="Chapter04\03_AlertsPopups_Test.spec.ts" timestamp="2026-11-19T16:55:26.795Z" hostname="Google Chrome" tests="3" failures="0" skipped="0" time="66.727" errors="0">
+<testcase name="Handling Alert Popups in playwright" classname="Chapter04\03_AlertsPopups_Test.spec.ts" time="23.708">
+<system-out>
+<![CDATA[Popup msg is: Sample alert
+Dialog type is: alert
+
+[[ATTACHMENT|test-results\Chapter04-03_AlertsPopups_-cdbe3--Alert-Popups-in-playwright-Google-Chrome\test-finished-1.png]]
+
+[[ATTACHMENT|test-results\Chapter04-03_AlertsPopups_-cdbe3--Alert-Popups-in-playwright-Google-Chrome\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Handling Prompt Popups in playwright" classname="Chapter04\03_AlertsPopups_Test.spec.ts" time="23.242">
+<system-out>
+<![CDATA[Alert msg is: Are you sure?
+Dialog type is: confirm
+
+[[ATTACHMENT|test-results\Chapter04-03_AlertsPopups_-8fd1a-Prompt-Popups-in-playwright-Google-Chrome\test-finished-1.png]]
+
+[[ATTACHMENT|test-results\Chapter04-03_AlertsPopups_-8fd1a-Prompt-Popups-in-playwright-Google-Chrome\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Handling Popups in playwright" classname="Chapter04\03_AlertsPopups_Test.spec.ts" time="19.777">
+<system-out>
+<![CDATA[Dialog type is: prompt
+Alert msg is: What is your tool of choice?
+
+[[ATTACHMENT|test-results\Chapter04-03_AlertsPopups_Test-Handling-Popups-in-playwright-Google-Chrome\test-finished-1.png]]
+
+[[ATTACHMENT|test-results\Chapter04-03_AlertsPopups_Test-Handling-Popups-in-playwright-Google-Chrome\trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

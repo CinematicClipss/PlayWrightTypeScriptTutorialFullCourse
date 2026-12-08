@@ -1,0 +1,14 @@
+POST API Response : {
+  "bookingid": 4105,
+  "booking": {
+    "firstname": "Nyasia",
+    "lastname": "Beier",
+    "totalprice": 2739,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2025-01-25",
+      "checkout": "2025-01-27"
+    },
+    "additionalneeds": "breakfast"
+  }
+}

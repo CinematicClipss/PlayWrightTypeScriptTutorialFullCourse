@@ -1,0 +1,20 @@
+Text from 1st for of loop : PlaywrightTutorialFullCourse
+Text from 1st for of loop : PostmanCollectionsByTestersTalk
+Text from 1st for of loop : PlaywrightAPITestingTutorial
+Text from 1st for of loop : RestAssuredAPITestingFramework
+Text from 1st for of loop : PlaywrightTypeScriptTutorialFullCourse
+Text from 1st for of loop : CypressTutorialFullCourse
+=============================
+Text from 2nd for loop : PlaywrightTutorialFullCourse
+Text from 2nd for loop : PostmanCollectionsByTestersTalk
+Text from 2nd for loop : PlaywrightAPITestingTutorial
+Text from 2nd for loop : RestAssuredAPITestingFramework
+Text from 2nd for loop : PlaywrightTypeScriptTutorialFullCourse
+Text from 2nd for loop : CypressTutorialFullCourse
+=============================
+Text from 3rd for loop : PlaywrightTutorialFullCourse
+Text from 3rd for loop : PostmanCollectionsByTestersTalk
+Text from 3rd for loop : PlaywrightAPITestingTutorial
+Text from 3rd for loop : RestAssuredAPITestingFramework
+Text from 3rd for loop : PlaywrightTypeScriptTutorialFullCourse
+Text from 3rd for loop : CypressTutorialFullCourse

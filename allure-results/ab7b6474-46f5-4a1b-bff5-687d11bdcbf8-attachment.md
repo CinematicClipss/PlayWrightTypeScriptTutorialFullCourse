@@ -1,0 +1,856 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Chapter05\03_DataDrivenTestingUsingCSV.spec.ts >> Data Driven Testing Using CSV file in playwright : API Testing by Testers Talk
+- Location: tests\Chapter05\03_DataDrivenTestingUsingCSV.spec.ts:22:9
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'API Testing by Testers Talk' }) resolved to 2 elements:
+    1) <a class="ytLockupMetadataViewModelTitle" href="/watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGaSQ_s5WFc2Mo7Ikne2kA5">…</a> aka getByRole('link', { name: 'API Testing by Testers Talk☑️' })
+    2) <a class="ytLockupMetadataViewModelTitle" href="/watch?v=-HJjbich0dQ&list=PLUeDIlio4THG6Cq08lHiG0hdyftundzrj">…</a> aka getByRole('link', { name: 'Rest Assured API Testing by' })
+
+Call log:
+  - waiting for getByRole('link', { name: 'API Testing by Testers Talk' })
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - button "Guide" [active] [ref=e9] [cursor=pointer]
+        - generic [ref=e13]:
+          - link "YouTube Home" [ref=e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e20]: IN
+        - button "Skip navigation" [ref=e24] [cursor=pointer]
+      - generic [ref=e28]:
+        - search [ref=e29]:
+          - generic [ref=e31]:
+            - generic [ref=e32]:
+              - combobox "Search" [ref=e34]: API Testing by Testers Talk
+              - button "Clear search query" [ref=e36] [cursor=pointer]
+            - button "Search" [ref=e43] [cursor=pointer]
+        - generic [ref=e48]:
+          - button "Search with your voice" [ref=e50] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=e55]:
+        - button "Settings" [ref=e60] [cursor=pointer]
+        - link "Sign in" [ref=e66] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3D%252Fresults%253Fsearch_query%253DAPI%252BTesting%252Bby%252BTesters%252BTalk&hl=en&ec=65620
+  - navigation [ref=e70]:
+    - generic [ref=e71]:
+      - link "Home" [ref=e73] [cursor=pointer]:
+        - /url: /
+      - link "Shorts" [ref=e79] [cursor=pointer]:
+        - /url: /shorts/
+      - link "Subscriptions" [ref=e85] [cursor=pointer]:
+        - /url: /feed/subscriptions
+      - link "You" [ref=e91] [cursor=pointer]:
+        - /url: /feed/you
+  - generic [ref=e96]:
+    - text: •
+    - main [ref=e97]:
+      - generic [ref=e98]:
+        - generic [ref=e100]:
+          - tablist [ref=e105]:
+            - tab "All" [selected] [ref=e108] [cursor=pointer]
+            - tab "Shorts" [ref=e113] [cursor=pointer]
+            - tab "Unwatched" [ref=e118] [cursor=pointer]
+            - tab "Videos" [ref=e123] [cursor=pointer]
+            - tab "Recently uploaded" [ref=e128] [cursor=pointer]
+            - tab "Live" [ref=e133] [cursor=pointer]
+          - generic [ref=e137]:
+            - button "Search filters" [ref=e139] [cursor=pointer]:
+              - generic: Filters
+            - tooltip "tooltip"
+        - generic [ref=e148]:
+          - generic [ref=e161] [cursor=pointer]:
+            - generic [ref=e162]:
+              - link "Agentic coding for all" [ref=e165]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CHYNGoBYDa9fIE_fQjMwP3eCg2QP6iraCiwHr29SBxBZkEAEgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB_p6k6ESoAwTIAwqqBK4CT9B0EWdUXrcgbLrl_1FNwZ26zIS83JxfOA-lNb0SQTbPgLwonB4SY2PoEITkezytIBNoecNcrsLfXyaHOQJXKuIh74x7lvnJjBTltQO7wz2l608qUmy7hx7LUAp7fCE-n99a0BPOXximEqyFi8GAStZCkXdyroLI57mSQf_gaEVV8QLq3zBqLgliWidVhUEZ7LJS8BmygpfFjdAuySc-N3EFDwgGP2g0bHSRNdPh5n2_icyoO0pj_DoBgbNKFBBQrmFmlI5WIfq6Ke5aP7XSW3YCE5hDKkT53ZoavO5s7Aix6-D3kH21820emem6L0exu0goFWn1bmgWw-LmiaSpH_ux4MZeRUaxMB-N47M-LtMNU2Zl3a7rBUhE8v0lvyjNPVlqA35sA8ElrKk0p6SIBemN1ZRbkgUICBN4oIz6gyCgBm6AB76IhNkfkAcEqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH_K-xAqgHvtmxAqgHv9mxAqgHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAtIILgiAQRABGF4yAoICOg-AQoDAgICAgICAAqqAgBhI2aDSNVAUWLCE___9m5gDYAGaCRtodHRwczovL2FudGlncmF2aXR5Lmdvb2dsZS-xCVfXXK--4aMeyAkAyAmKApgLAboLOggDEAUYBCAIKAEwHEABSABYTmAAaABwAYgBAJgBAaIBCAoAqAIB2AIC2AEBgAIBiAIFugMFdmlzaW7QCxKiDCxqJQojY29tLmdvb2dsZS5hbmRyb2lkLmFwcHMuYW50aWdyYXZpdHl4AIgBANIMAhAB2gwmCgsQ4I2x2eXBkrryARICAQMaDRjpjdWUWyDm7Ijq5gVAAUoCEB-aDQESqg0CSU7IDQHSDUNodHRwczovL2FudGlncmF2aXR5Lmdvb2dsZS8_Z2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0NDcwOTYzOTQ1uBP___________8BiBQCsBQDwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFxnZ8K64a5FmuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=EAIaIQobChMI15j___2bmAMVdyiDAx1dMCg7EAEYASAAEgLqMfD_BwE&num=1&cid=CAASwgHkaNlmngLp1S6Ue1qkQTf8LXqezJW94KiADWHr21hD8PHkzcX0yOYispZTzyteGQ1BqJizWYKoVB8diHwXTzBccsi5n7upCwCLW84J6sm2JHLK8NPE5ntWk-6BlXgJcnTgmxB9S5H0PbT_nBnHZvS5C2HMp29tzJFPiHzBOzFZZ3i1X-9R1Rp_YKF2zmrjcSwMcSdyIJlGQ4NBIQjo0SkLUleAhMumN_a4lTQnX7X6GtMD18TIDpqP82bICuPuurhj2g&sig=AOD64_2PEi0mOymvJXMNetZlmbkfDkRscQ&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - link "Agents from plan to launch." [ref=e168]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CHYNGoBYDa9fIE_fQjMwP3eCg2QP6iraCiwHr29SBxBZkEAEgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB_p6k6ESoAwTIAwqqBK4CT9B0EWdUXrcgbLrl_1FNwZ26zIS83JxfOA-lNb0SQTbPgLwonB4SY2PoEITkezytIBNoecNcrsLfXyaHOQJXKuIh74x7lvnJjBTltQO7wz2l608qUmy7hx7LUAp7fCE-n99a0BPOXximEqyFi8GAStZCkXdyroLI57mSQf_gaEVV8QLq3zBqLgliWidVhUEZ7LJS8BmygpfFjdAuySc-N3EFDwgGP2g0bHSRNdPh5n2_icyoO0pj_DoBgbNKFBBQrmFmlI5WIfq6Ke5aP7XSW3YCE5hDKkT53ZoavO5s7Aix6-D3kH21820emem6L0exu0goFWn1bmgWw-LmiaSpH_ux4MZeRUaxMB-N47M-LtMNU2Zl3a7rBUhE8v0lvyjNPVlqA35sA8ElrKk0p6SIBemN1ZRbkgUICBN4oIz6gyCgBm6AB76IhNkfkAcEqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH_K-xAqgHvtmxAqgHv9mxAqgHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAtIILgiAQRABGF4yAoICOg-AQoDAgICAgICAAqqAgBhI2aDSNVAUWLCE___9m5gDYAGaCRtodHRwczovL2FudGlncmF2aXR5Lmdvb2dsZS-xCVfXXK--4aMeyAkAyAmKApgLAboLOggDEAUYBCAIKAEwHEABSABYTmAAaABwAYgBAJgBAaIBCAoAqAIB2AIC2AEBgAIBiAIFugMFdmlzaW7QCxKiDCxqJQojY29tLmdvb2dsZS5hbmRyb2lkLmFwcHMuYW50aWdyYXZpdHl4AIgBANIMAhAB2gwmCgsQ4I2x2eXBkrryARICAQMaDRjpjdWUWyDm7Ijq5gVAAUoCEB-aDQESqg0CSU7IDQHSDUNodHRwczovL2FudGlncmF2aXR5Lmdvb2dsZS8_Z2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0NDcwOTYzOTQ1uBP___________8BiBQCsBQDwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFxnZ8K64a5FmuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=EAIaIQobChMI15j___2bmAMVdyiDAx1dMCg7EAEYASAAEgLqMfD_BwE&num=1&cid=CAASwgHkaNlmngLp1S6Ue1qkQTf8LXqezJW94KiADWHr21hD8PHkzcX0yOYispZTzyteGQ1BqJizWYKoVB8diHwXTzBccsi5n7upCwCLW84J6sm2JHLK8NPE5ntWk-6BlXgJcnTgmxB9S5H0PbT_nBnHZvS5C2HMp29tzJFPiHzBOzFZZ3i1X-9R1Rp_YKF2zmrjcSwMcSdyIJlGQ4NBIQjo0SkLUleAhMumN_a4lTQnX7X6GtMD18TIDpqP82bICuPuurhj2g&sig=AOD64_2PEi0mOymvJXMNetZlmbkfDkRscQ&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - generic [ref=e169]:
+                - generic [ref=e171]:
+                  - generic [ref=e172]: Sponsored
+                  - text: ·
+                - generic [ref=e173]: Google Antigravity
+            - button "My Ad Center" [ref=e177]
+          - generic [ref=e182] [cursor=pointer]:
+            - link [aria-hidden] [ref=e183]:
+              - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGaSQ_s5WFc2Mo7Ikne2kA5
+              - generic [ref=e185]: 36 lessons
+            - generic [ref=e197]:
+              - generic [ref=e198]:
+                - heading [level=3] [ref=e199]:
+                  - link "API Testing by Testers Talk☑️" [ref=e200]:
+                    - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGaSQ_s5WFc2Mo7Ikne2kA5
+                - generic [ref=e202]:
+                  - group [ref=e203]:
+                    - link "Testers Talk" [ref=e206]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e209]:
+                      - /url: /@testerstalk
+                  - group [ref=e210]
+                  - group [ref=e211]:
+                    - link "API Testing Postman Tutorial Full Course 2024 · 2:43:38" [ref=e213]:
+                      - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGaSQ_s5WFc2Mo7Ikne2kA5
+                  - group [ref=e214]:
+                    - link "REST Assured API Testing Tutorial Crash Course 2024 · 4:06:41" [ref=e216]:
+                      - /url: /watch?v=o9KJhGHl49M&list=PLUeDIlio4THGaSQ_s5WFc2Mo7Ikne2kA5
+                  - group [ref=e217]:
+                    - link "View full playlist" [ref=e220]:
+                      - /url: /playlist?list=PLUeDIlio4THGaSQ_s5WFc2Mo7Ikne2kA5
+                  - group [ref=e221]:
+                    - generic [ref=e222]: API Testing Postman Tutorial | API Testing Tutorial for beginners
+              - button "More actions" [ref=e225]
+          - generic [ref=e230] [cursor=pointer]:
+            - link [aria-hidden] [ref=e231]:
+              - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THG6Cq08lHiG0hdyftundzrj
+              - generic [ref=e233]: 25 lessons
+            - generic [ref=e245]:
+              - generic [ref=e246]:
+                - heading [level=3] [ref=e247]:
+                  - link "Rest Assured API Testing by Testers Talk" [ref=e248]:
+                    - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THG6Cq08lHiG0hdyftundzrj
+                - generic [ref=e250]:
+                  - group [ref=e251]:
+                    - link "Testers Talk" [ref=e254]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e257]:
+                      - /url: /@testerstalk
+                  - group [ref=e258]
+                  - group [ref=e259]:
+                    - link "REST Assured API Testing Full Course Overview · 4:13" [ref=e261]:
+                      - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THG6Cq08lHiG0hdyftundzrj
+                  - group [ref=e262]:
+                    - link "REST Assured API Testing Tutorial Crash Course 2024 · 4:06:41" [ref=e264]:
+                      - /url: /watch?v=o9KJhGHl49M&list=PLUeDIlio4THG6Cq08lHiG0hdyftundzrj
+                  - group [ref=e265]:
+                    - link "View full playlist" [ref=e268]:
+                      - /url: /playlist?list=PLUeDIlio4THG6Cq08lHiG0hdyftundzrj
+                  - group [ref=e269]:
+                    - generic [ref=e270]: Rest Assured Tutorial, Rest Assured API Automation Testing, Rest Assured Beginners Tutorials, API Automation Testing using Rest Assured, API Testing using Rest Assured, Rest Assured API Testing, Rest Assured Crash Course, Rest Assured API Testing, Completed Rest Assured Tutorials, Rest Assured 2023, Rest Assured for beginners, API Testing with REST Assured and Cucumber, Rest Assured BDD Tutorials
+              - button "More actions" [ref=e273]
+          - generic [ref=e285] [cursor=pointer]:
+            - link [aria-hidden] [ref=e286]:
+              - /url: /watch?v=-uzGLaYy-o4
+              - img [ref=e291]:
+                - generic [aria-hidden] [ref=e292]: 0:11
+            - generic [ref=e293]:
+              - generic [ref=e294]:
+                - generic [ref=e295]:
+                  - link "From groceries to essentials, delivered in minutes*" [ref=e298]:
+                    - /url: /watch?v=-uzGLaYy-o4
+                  - link "Everything your home needs, delivered in minutes*. Shop smart with bigbasket." [ref=e301]:
+                    - /url: /watch?v=-uzGLaYy-o4
+                  - generic [ref=e302]:
+                    - button "bigbasket" [ref=e306]
+                    - generic [ref=e310]:
+                      - generic [ref=e311]: Sponsored
+                      - text: ·
+                    - generic [ref=e312]: bigbasket
+                - button "My Ad Center" [ref=e316]
+              - link "Order now" [ref=e323]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CRJwEoBYDa9fIE_fQjMwP3eCg2QO1oOnligHfr8z_oRZkEAIgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB38u_pT-pApMs8k4VLEc-qAMEqgTMAk_QdBFnVF63IGy65f9RTcGdusyEvNycXzgPpTW9EkE2z4C8KJweEmNj6BCE5Hs8rSATaHnDXK7C318mhzkCVyriIe-Me5b5yYwU5bUDu8M9petPKlJsu4cey1AKe3whPp_fWtATzl8YphKshYvBgErWQpF3cq6CyOe5kkH_4GhFVfEC6t8wai4JYlonVYVBGeyyUvAZsoKXxY3QLsknPjdxBQ8IBj9oNGx0kTXT4eZ9v4nMqDtKY_w6AYGzShQQUK5hZpSOViH6uinuWj-10lt2AhOYQypE-d2aGrzubOwIsev493dxtoBo0lvnfuXX2Nt_z-mdUOnQnOsC8WpB5i12uDuzGNxuIChIj8G7FpyX62vu_Kg0kDRbTRAQuw8XVXB7U_1vbJkk34EfiISfJqU0dJg8HzEb9iBpTBlo_SdoRnsObWIcZn-KePVMiAWM3JuCW5IFDQgSMI71y7HaxbH2-gGSBQgIE3jhpPCZGqAGVYAH34OQhRqQBwSoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAf8r7ECqAfVzhuoB77ZsQKoB7_ZsQKoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxApIICy11ekdMYVl5LW80qAgB0gguCIBBEAEYXjICggI6D4BCgMCAgICAgIACqoCAGEjZoNI1UBRYsIT___2bmANgAZoJIWh0dHA6Ly93d3cuYmlnYmFza2V0LmNvbS9zaC8wNTNjZrEJTuIaT2XFOw_ICRfICY8ByAnCAboLOggDEAUYBiAHKAEwHEABSABYXWAAaABwAYgBAJgBAaIBCAoAqAIB2AIC2AEDgAIBiAIHugMFdmlzaW7QCxPgCwHSDAIQAdoMJgoLEOD65MiT8cK6tAESAgEDGg0YjNybglsg7b-NivAFQAFKAhAfmg0BE6oNAklOyA0B0g39A2h0dHBzOi8vYWQuZG91YmxlY2xpY2submV0L2RkbS90cmFja2Nsay9OMTE0NzE0OC4yNzkzODJCSURNQU5BR0VSX0RGQVNJVC9CMzMzNDY0ODAuNDM1MTgxMjg3O2RjX3Rya19haWQ9NjI4MTA4MjY0O2RjX3Rya19jaWQ9MjQ2MjgwNTg3O2RjX2RibV90b2tlbj1BT2plTE5FQUFBQTdDalFLREFnQUZRQUFBQUFkQUFBQUFCSU1DQUFWQUFBQUFCMEFBQUFBSWhRSWpOeWJnbHVvQXVHazhKa2FzQUthaEpmc0EwQTdFTWV1MEFFcG5XaGlnMXhBTWY1Y1IzUTZKc1lpO2RjX2xhdD07ZGNfcmRpZD07dGFnX2Zvcl9jaGlsZF9kaXJlY3RlZF90cmVhdG1lbnQ9O3RmdWE9O2x0ZD07ZGNfdGR2PTE7ZGNfdHJhbnNwYXJlbnQ9MTtkY19ydWk9MTtkY19lcHM9QUhhczhjQkw5bl9uc2Zvam5ieHVWcXdOZ3ZIMGJRZ0ZBdU1hMDJkQnJDSUkxdzVPNkNHcVV4VUVaNnluMVZHZUVHblUxUVFJMXFQWlphTkptYXlxaWc7ZGNfcHViaWQ9Mj9odHRwOi8vd3d3LmJpZ2Jhc2tldC5jb20vc2gvMDUzY2Y_Z2FkX3NvdXJjZT0ysBPW27wmuBP___________8BsBQDwBWBgIBA0BUB2BUBmBYBqBYBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBuhcGKAAwADgB0BgB8BgB&ase=2&gclid=EAIaIQobChMI15j___2bmAMVdyiDAx1dMCg7EAEYAiAAEgJ-Y_D_BwE&num=2&cid=CAASwgHkaNlmngLp1S6Ue1qkQTf8LXqezJW94KiADWHr21hD8PHkzcX0yOYispZTzyteGQ1BqJizWYKoVB8diHwXTzBccsi5n7upCwCLW84J6sm2JHLK8NPE5ntWk-6BlXgJcnTgmxB9S5H0PbT_nBnHZvS5C2HMp29tzJFPiHzBOzFZZ3i1X-9R1Rp_YKF2zmrjcSwMcSdyIJlGQ4NBIQjo0SkLUleAhMumN_a4lTQnX7X6GtMD18TIDpqP82bICuPuurhj2g&ad_cpn=%5BCPN%5D&sig=AOD64_1Qg9noyuacSR2XFmHI4su88f14Sw&ctype=110&video_id=-uzGLaYy-o4&client=ca-pub-6219811747049371&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D
+          - generic [ref=e328] [cursor=pointer]:
+            - link [aria-hidden] [ref=e329]:
+              - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz&pp=0gcJCZAGa94AFGB0
+              - generic [ref=e331]: 24 videos
+            - generic [ref=e343]:
+              - generic [ref=e344]:
+                - heading [level=3] [ref=e345]:
+                  - link "Playwright API Testing by Testers Talk☑️" [ref=e346]:
+                    - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz&pp=0gcJCZAGa94AFGB0
+                - generic [ref=e348]:
+                  - group [ref=e349]:
+                    - link "Testers Talk" [ref=e352]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e355]:
+                      - /url: /@testerstalk
+                  - group [ref=e356]
+                  - group [ref=e357]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=e359]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                  - group [ref=e360]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=e362]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                  - group [ref=e363]:
+                    - link "View full playlist" [ref=e366]:
+                      - /url: /playlist?list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                  - group [ref=e367]:
+                    - generic [ref=e368]: "Playwright API Testing by Testers Talk Playwright API Testing #playwright #playwrightautomation #playwrighttutorial"
+              - button "More actions" [ref=e371]
+          - generic [ref=e376] [cursor=pointer]:
+            - link [aria-hidden] [ref=e377]:
+              - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THGL7lQXQwxsV9re_i0U2b0Q
+              - generic [ref=e379]: 26 videos
+            - generic [ref=e391]:
+              - generic [ref=e392]:
+                - heading [level=3] [ref=e393]:
+                  - link "Rest Assured by Testers Talk☑️" [ref=e394]:
+                    - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THGL7lQXQwxsV9re_i0U2b0Q
+                - generic [ref=e396]:
+                  - group [ref=e397]:
+                    - link "Testers Talk" [ref=e400]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e403]:
+                      - /url: /@testerstalk
+                  - group [ref=e404]
+                  - group [ref=e405]:
+                    - link "REST Assured API Testing Full Course Overview · 4:13" [ref=e407]:
+                      - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THGL7lQXQwxsV9re_i0U2b0Q
+                  - group [ref=e408]:
+                    - link "Rest Assured API Automation Framework GitHub Repository · 0:51" [ref=e410]:
+                      - /url: /watch?v=vHgjTkSn778&list=PLUeDIlio4THGL7lQXQwxsV9re_i0U2b0Q
+                  - group [ref=e411]:
+                    - link "View full playlist" [ref=e414]:
+                      - /url: /playlist?list=PLUeDIlio4THGL7lQXQwxsV9re_i0U2b0Q
+                  - group [ref=e415]:
+                    - generic [ref=e416]: Rest Assured by Testers Talk Rest Assured API Testing by Testers Talk Rest Assured API automation frameowork
+              - button "More actions" [ref=e419]
+          - generic [ref=e424] [cursor=pointer]:
+            - link [aria-hidden] [ref=e425]:
+              - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THEvZ6mygfkOwSFncrVtd8Hk
+              - generic [ref=e427]: 16 videos
+            - generic [ref=e439]:
+              - generic [ref=e440]:
+                - heading [level=3] [ref=e441]:
+                  - link "Playwright API Testing Tutorial" [ref=e442]:
+                    - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THEvZ6mygfkOwSFncrVtd8Hk
+                - generic [ref=e444]:
+                  - group [ref=e445]:
+                    - link "Testers Talk" [ref=e448]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e451]:
+                      - /url: /@testerstalk
+                  - group [ref=e452]
+                  - group [ref=e453]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=e455]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THEvZ6mygfkOwSFncrVtd8Hk
+                  - group [ref=e456]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=e458]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THEvZ6mygfkOwSFncrVtd8Hk
+                  - group [ref=e459]:
+                    - link "View full playlist" [ref=e462]:
+                      - /url: /playlist?list=PLUeDIlio4THEvZ6mygfkOwSFncrVtd8Hk
+                  - group [ref=e463]:
+                    - generic [ref=e464]: "Playwright API Testing Tutorial by Testers Talk Playwright API Testing #playwright #playwrightautomation #playwrighttutorial"
+              - button "More actions" [ref=e467]
+          - generic [ref=e472] [cursor=pointer]:
+            - link [aria-hidden] [ref=e473]:
+              - /url: /watch?v=UwH7VgOjIS0&list=PLUeDIlio4THGX-dWKs8fvbKQhOXcDFmBp
+              - generic [ref=e475]: 32 lessons
+            - generic [ref=e487]:
+              - generic [ref=e488]:
+                - heading [level=3] [ref=e489]:
+                  - link "API Testing Full Course by Testers Talk" [ref=e490]:
+                    - /url: /watch?v=UwH7VgOjIS0&list=PLUeDIlio4THGX-dWKs8fvbKQhOXcDFmBp
+                - generic [ref=e492]:
+                  - group [ref=e493]:
+                    - link "Testers Talk" [ref=e496]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e499]:
+                      - /url: /@testerstalk
+                  - group [ref=e500]
+                  - group [ref=e501]:
+                    - link "Postman API Testing Tutorial Chapter-04 | Postman API Testing Tutorial for Beginners · 17:52" [ref=e503]:
+                      - /url: /watch?v=UwH7VgOjIS0&list=PLUeDIlio4THGX-dWKs8fvbKQhOXcDFmBp
+                  - group [ref=e504]:
+                    - link "REST Assured API Testing Full Course Overview · 4:13" [ref=e506]:
+                      - /url: /watch?v=-HJjbich0dQ&list=PLUeDIlio4THGX-dWKs8fvbKQhOXcDFmBp
+                  - group [ref=e507]:
+                    - link "View full playlist" [ref=e510]:
+                      - /url: /playlist?list=PLUeDIlio4THGX-dWKs8fvbKQhOXcDFmBp
+                  - group [ref=e511]:
+                    - generic [ref=e512]: "API Testing Full Course by Testers Talk Postman tutorials for beginners, Api testing tutorials for beginners, rest api testing #postman #apitesting #restapi #testerstalk #selenium"
+              - button "More actions" [ref=e515]
+          - generic [ref=e520]:
+            - link [ref=e522] [cursor=pointer]:
+              - /url: /@testerstalk
+            - generic [ref=e525]:
+              - link "Testers Talk @testerstalk•31.7K subscribers Hi Friends Welcome to Testers Talk channel, Myself Bakkappa N. I have been working as QA SDET Automation Test Lead over a ..." [ref=e526] [cursor=pointer]:
+                - /url: /@testerstalk
+                - generic [ref=e527]:
+                  - generic [ref=e528]: Testers Talk
+                  - generic [ref=e532]: "@testerstalk•31.7K subscribers"
+                  - generic [ref=e533]: Hi Friends Welcome to Testers Talk channel, Myself Bakkappa N. I have been working as QA SDET Automation Test Lead over a ...
+              - link "Subscribe" [ref=e538] [cursor=pointer]:
+                - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3D%252Fresults%253Fsearch_query%253DAPI%252BTesting%252Bby%252BTesters%252BTalk%26continue_action%3DQUlxb01IWlBEWGJxWktnNmlvRndzMnN0SWtlLXxBQnJ0NjlucUxOZE0xZVl2NUpmR0hvQ1JNbFQ2Y29YcU1YWm9OcmJSX21YTlVBbk12Q0hGWGN5QURYbEl2WE14aE5mZ1RzY0o1Vk9kMFVsMUczclZRelBXV21hVF9qMkZJeGVQakt2cHpwYTNrWk55VEIzbjlJX1lRaFE4WnZhRlBKV1FZbTNyTllSOFg4MGV1TlpsR2FBbjB3NjNlSDJEUFE5XzJjc251ZmZyYVdERjdhREQ5WndBVnJR&hl=en
+          - generic [ref=e543]:
+            - link [aria-hidden] [ref=e545] [cursor=pointer]:
+              - /url: /watch?v=7vXcwuoCFSk&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+            - generic [ref=e547] [cursor=pointer]:
+              - generic [ref=e548]:
+                - generic [ref=e549]:
+                  - heading [level=3] [ref=e550]:
+                    - link "API Testing FREE TRAINING | Complete Guide | LIVE | Testers Talk 2 hours, 47 minutes" [ref=e551]:
+                      - /url: /watch?v=7vXcwuoCFSk&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+                      - text: API Testing FREE TRAINING | Complete Guide | LIVE | Testers Talk
+                  - button "Action menu" [ref=e555]
+                - generic [ref=e561]:
+                  - generic [ref=e562]: "905"
+                  - generic [ref=e563]: •Streamed 3y ago
+              - generic [ref=e564]:
+                - link "Go to channel Testers Talk" [ref=e565]:
+                  - /url: /@testerstalk
+                - link "Testers Talk" [ref=e570]:
+                  - /url: /@testerstalk
+              - generic [ref=e571]:
+                - generic [ref=e572]: "API Testing Postman Tutorial Full Course 2023 | Postman Tutorial | Rest API Testing Tutorial | Restful Webservices #apitesting ..."
+                - tooltip "tooltip"
+              - generic [ref=e575]:
+                - generic [ref=e576]:
+                  - generic [ref=e579]: 75 chapters
+                  - button [ref=e581]
+                - button "More" [ref=e586]
+          - generic [ref=e590]:
+            - heading "Shorts" [level=2] [ref=e598]
+            - generic [ref=e600]:
+              - generic [ref=e603]:
+                - link [aria-hidden] [ref=e604] [cursor=pointer]:
+                  - /url: /shorts/0QOU2Gw2eKE
+                - generic [ref=e608] [cursor=pointer]:
+                  - generic [ref=e609]:
+                    - heading [level=3] [ref=e610]:
+                      - link "Ball Tapping by Bakkappa N" [ref=e611]:
+                        - /url: /shorts/0QOU2Gw2eKE
+                    - generic [aria-hidden] [ref=e612]: 988 views
+                  - button "More actions" [ref=e614]
+              - generic [ref=e620]:
+                - link [aria-hidden] [ref=e621] [cursor=pointer]:
+                  - /url: /shorts/8QbncQ3Hr-0
+                - generic [ref=e625] [cursor=pointer]:
+                  - generic [ref=e626]:
+                    - heading [level=3] [ref=e627]:
+                      - link "API testing with TechieQA" [ref=e628]:
+                        - /url: /shorts/8QbncQ3Hr-0
+                    - generic [aria-hidden] [ref=e629]: 574K views
+                  - button "More actions" [ref=e631]
+              - generic [ref=e637]:
+                - link [aria-hidden] [ref=e638] [cursor=pointer]:
+                  - /url: /shorts/3SGFGJA7KB8
+                - generic [ref=e642] [cursor=pointer]:
+                  - generic [ref=e643]:
+                    - heading [level=3] [ref=e644]:
+                      - link "9 Types of API Testing You Must Know | API Testing Explained 🚀" [ref=e645]:
+                        - /url: /shorts/3SGFGJA7KB8
+                    - generic [aria-hidden] [ref=e646]: 507 views
+                  - button "More actions" [ref=e648]
+              - generic [ref=e654]:
+                - link [aria-hidden] [ref=e655] [cursor=pointer]:
+                  - /url: /shorts/WjGv3HqoEkw
+                - generic [ref=e659] [cursor=pointer]:
+                  - generic [ref=e660]:
+                    - heading [level=3] [ref=e661]:
+                      - 'link "#10 What is Expect in Playwright? | Playwright Automation Tutorial #playwright #testing #testerstalk" [ref=e662]':
+                        - /url: /shorts/WjGv3HqoEkw
+                    - generic [aria-hidden] [ref=e663]: 1.7K views
+                  - button "More actions" [ref=e665]
+              - generic [ref=e671]:
+                - link [aria-hidden] [ref=e672] [cursor=pointer]:
+                  - /url: /shorts/4zr90_3S2n8
+                - generic [ref=e676] [cursor=pointer]:
+                  - generic [ref=e677]:
+                    - heading [level=3] [ref=e678]:
+                      - 'link "#6 Selenium Vs Playwright Tool | Playwright Tutorial #playwright #testing #e2e" [ref=e679]':
+                        - /url: /shorts/4zr90_3S2n8
+                    - generic [aria-hidden] [ref=e680]: 1K views
+                  - button "More actions" [ref=e682]
+          - generic [ref=e687]:
+            - link [aria-hidden] [ref=e689] [cursor=pointer]:
+              - /url: /watch?v=o9KJhGHl49M&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+            - generic [ref=e691] [cursor=pointer]:
+              - generic [ref=e692]:
+                - generic [ref=e693]:
+                  - heading [level=3] [ref=e694]:
+                    - link "REST Assured API Testing Tutorial Crash Course 2024 4 hours, 6 minutes" [ref=e695]:
+                      - /url: /watch?v=o9KJhGHl49M&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+                      - text: REST Assured API Testing Tutorial Crash Course 2024
+                  - button "Action menu" [ref=e699]
+                - generic [ref=e705]:
+                  - generic [ref=e706]: 62K
+                  - generic [ref=e707]: •3y ago
+              - generic [ref=e708]:
+                - link "Go to channel Testers Talk" [ref=e709]:
+                  - /url: /@testerstalk
+                - link "Testers Talk" [ref=e714]:
+                  - /url: /@testerstalk
+              - generic [ref=e715]:
+                - generic [ref=e716]: "Rest Assured API Testing Tutorial Full Course #restassured #apitesting #javatestng #restapitesting Rest Assured tutorial for ..."
+                - tooltip "tooltip"
+              - generic [ref=e719]:
+                - generic [ref=e720]:
+                  - generic [ref=e723]: 52 chapters
+                  - button [ref=e725]
+                - button "More" [ref=e730]
+          - generic [ref=e735] [cursor=pointer]:
+            - link [aria-hidden] [ref=e736]:
+              - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM
+              - generic [ref=e738]: 82 videos
+            - generic [ref=e750]:
+              - generic [ref=e751]:
+                - heading [level=3] [ref=e752]:
+                  - link "Playwright by Testers Talk ✅" [ref=e753]:
+                    - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM
+                - generic [ref=e755]:
+                  - group [ref=e756]:
+                    - link "Testers Talk" [ref=e759]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e762]:
+                      - /url: /@testerstalk
+                  - group [ref=e763]
+                  - group [ref=e764]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=e766]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM
+                  - group [ref=e767]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=e769]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&pp=0gcJCRYF0aJEHMZM
+                  - group [ref=e770]:
+                    - link "View full playlist" [ref=e773]:
+                      - /url: /playlist?list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM
+                  - group [ref=e774]:
+                    - generic [ref=e775]: "Playwright by Testers Talk Playwright tutorial playwright automation playwright automation tutorial playwright vs cypress playwright vs selenium playwright with javascript playwright with java playwright with typescript playwright with python #playwright #tutorial #automationtesting #testerstalk #testautomation #testing #sdet #softwaretesting #qa #playwrighttutorial"
+              - button "More actions" [ref=e778]
+          - generic [ref=e783] [cursor=pointer]:
+            - link [aria-hidden] [ref=e784]:
+              - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+              - generic [ref=e786]: 76 videos
+            - generic [ref=e798]:
+              - generic [ref=e799]:
+                - heading [level=3] [ref=e800]:
+                  - link "Learn Playwright with TypeScript✅" [ref=e801]:
+                    - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                - generic [ref=e803]:
+                  - group [ref=e804]:
+                    - link "Testers Talk" [ref=e807]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e810]:
+                      - /url: /@testerstalk
+                  - group [ref=e811]
+                  - group [ref=e812]:
+                    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial · 8:55:10" [ref=e814]:
+                      - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                  - group [ref=e815]:
+                    - link "#2 Advanced Playwright TypeScript Tutorial Full Course 2025 | Playwright Automation Tutorial · 2:22:14" [ref=e817]:
+                      - /url: /watch?v=YfRazDhi9Fw&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                  - group [ref=e818]:
+                    - link "View full playlist" [ref=e821]:
+                      - /url: /playlist?list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                  - group [ref=e822]:
+                    - generic [ref=e823]: "Learn Playwright with TypeScript, Playwright TypeScript Locators, Playwright TypeScript Page Object Model, Playwright TypeScript Setup, Playwright with TypeScript Automation Step by Step, Playwright with TypeScript Full Course 2025, Playwright with TypeScript Installation, Playwright with TypeScript POM, Playwright with TypeScript For Beginners, Playwright with TypeScript Automation, Playwright with TypeScript Framework, Playwright Tutorial TypeScript, Playwright with TypeScript PDF, Playwright with TypeScript Interview Questions & Answers, Playwright Automation with TypeScript, Playwright TypeScript Automation Framework GitHub, Playwright TypeScript Automation, Playwright Automation using TypeScript, Playwright with TypeScript Tutorial for Beginners, Playwright with TypeScript GitHub, Playwright with TypeScript Course, Playwright Automation TypeScript, Playwright TypeScript Automation Tutorial, Playwright TypeScript Tutorial #micrsoftplaywright #Playwright #TypeScript #PlaywrightTesting #PlaywrightTutorial #PlaywrightAutomation #AutomationTesting #TestAutomation #Selenium #Cypress #QA #SDET #SoftwareTesting #WebDevelopment #JavaScript #Java #Python #WebDev #TestersTalk #BakkappaN"
+              - button "More actions" [ref=e826]
+          - generic [ref=e830]:
+            - heading "Shorts" [level=2] [ref=e838]
+            - generic [ref=e839]:
+              - generic [ref=e840]:
+                - generic [ref=e843]:
+                  - link [aria-hidden] [ref=e844] [cursor=pointer]:
+                    - /url: /shorts/Dw81Y0DLaU0
+                    - img [ref=e849]:
+                      - generic [aria-hidden] [ref=e850]: New
+                  - generic [ref=e851] [cursor=pointer]:
+                    - generic [ref=e852]:
+                      - heading [level=3] [ref=e853]:
+                        - link "What is Postman | API testing" [ref=e854]:
+                          - /url: /shorts/Dw81Y0DLaU0
+                      - generic [aria-hidden] [ref=e855]: 15 views
+                    - button "More actions" [ref=e857]
+                - generic [ref=e863]:
+                  - link [aria-hidden] [ref=e864] [cursor=pointer]:
+                    - /url: /shorts/qDvyW4xlBBE
+                  - generic [ref=e868] [cursor=pointer]:
+                    - generic [ref=e869]:
+                      - heading [level=3] [ref=e870]:
+                        - link "Postman vs Rest Assured | Which One Should You Use for API Testing" [ref=e871]:
+                          - /url: /shorts/qDvyW4xlBBE
+                      - generic [aria-hidden] [ref=e872]: 4.9K views
+                    - button "More actions" [ref=e874]
+                - generic [ref=e880]:
+                  - link [aria-hidden] [ref=e881] [cursor=pointer]:
+                    - /url: /shorts/YBAw8AKlGx0
+                    - img [ref=e886]:
+                      - generic [aria-hidden] [ref=e887]: New
+                  - generic [ref=e888] [cursor=pointer]:
+                    - generic [ref=e889]:
+                      - heading [level=3] [ref=e890]:
+                        - link "API Testing Basics, Postman la epdi test panrathu? Tea kadai API series Episode 18 | CodeWithNithya" [ref=e891]:
+                          - /url: /shorts/YBAw8AKlGx0
+                      - generic [aria-hidden] [ref=e892]: 58 views
+                    - button "More actions" [ref=e894]
+                - generic [ref=e900]:
+                  - link [aria-hidden] [ref=e901] [cursor=pointer]:
+                    - /url: /shorts/VkNEBft9VT0
+                  - generic [ref=e905] [cursor=pointer]:
+                    - generic [ref=e906]:
+                      - heading [level=3] [ref=e907]:
+                        - 'link "AI + Playwright API Testing: From API Requirements to Validation | Testrig Tech Talk Ep. 4" [ref=e908]':
+                          - /url: /shorts/VkNEBft9VT0
+                      - generic [aria-hidden] [ref=e909]: 135 views
+                    - button "More actions" [ref=e911]
+                - generic [ref=e917]:
+                  - link [aria-hidden] [ref=e918] [cursor=pointer]:
+                    - /url: /shorts/Imm28N_R52I
+                  - generic [ref=e922] [cursor=pointer]:
+                    - generic [ref=e923]:
+                      - heading [level=3] [ref=e924]:
+                        - link "Authentication vs Authorization — API Testing Interview Answer" [ref=e925]:
+                          - /url: /shorts/Imm28N_R52I
+                      - generic [aria-hidden] [ref=e926]: 4.5K views
+                    - button "More actions" [ref=e928]
+              - generic [ref=e932]:
+                - generic [ref=e935]:
+                  - link [aria-hidden] [ref=e936] [cursor=pointer]:
+                    - /url: /shorts/olAu_w8LDQI
+                  - generic [ref=e940] [cursor=pointer]:
+                    - generic [ref=e941]:
+                      - heading [level=3] [ref=e942]:
+                        - 'link "Difference Between Manual Testing vs Automation Testing | #Shorts" [ref=e943]':
+                          - /url: /shorts/olAu_w8LDQI
+                      - generic [aria-hidden] [ref=e944]: 248K views
+                    - button "More actions" [ref=e946]
+                - generic [ref=e952]:
+                  - link [aria-hidden] [ref=e953] [cursor=pointer]:
+                    - /url: /shorts/R1uQG1A59GE
+                  - generic [ref=e957] [cursor=pointer]:
+                    - generic [ref=e958]:
+                      - heading [level=3] [ref=e959]:
+                        - 'link "DON''T MISS These 5 Tips for API testing interviews | #AskRaghav" [ref=e960]':
+                          - /url: /shorts/R1uQG1A59GE
+                      - generic [aria-hidden] [ref=e961]: 96K views
+                    - button "More actions" [ref=e963]
+                - generic [ref=e969]:
+                  - link [aria-hidden] [ref=e970] [cursor=pointer]:
+                    - /url: /shorts/kmennwaiBnY
+                  - generic [ref=e974] [cursor=pointer]:
+                    - generic [ref=e975]:
+                      - heading [level=3] [ref=e976]:
+                        - link "Why Your API Tests Pass But Production Still Breaks" [ref=e977]:
+                          - /url: /shorts/kmennwaiBnY
+                      - generic [aria-hidden] [ref=e978]: 489 views
+                    - button "More actions" [ref=e980]
+                - generic [ref=e986]:
+                  - link [aria-hidden] [ref=e987] [cursor=pointer]:
+                    - /url: /shorts/ViCxovseGaA
+                    - img [ref=e992]:
+                      - generic [aria-hidden] [ref=e993]: New
+                  - generic [ref=e994] [cursor=pointer]:
+                    - generic [ref=e995]:
+                      - heading [level=3] [ref=e996]:
+                        - 'link "Playwright API Mocking: Test Even When Staging Is Down" [ref=e997]':
+                          - /url: /shorts/ViCxovseGaA
+                      - generic [aria-hidden] [ref=e998]: 63 views
+                    - button "More actions" [ref=e1000]
+                - generic [ref=e1006]:
+                  - link [aria-hidden] [ref=e1007] [cursor=pointer]:
+                    - /url: /shorts/WGlgWh1rA-U
+                  - generic [ref=e1011] [cursor=pointer]:
+                    - generic [ref=e1012]:
+                      - heading [level=3] [ref=e1013]:
+                        - link "Jency Stella's talk on Test Design - Theorem for API Testing" [ref=e1014]:
+                          - /url: /shorts/WGlgWh1rA-U
+                      - generic [aria-hidden] [ref=e1015]: 46 views
+                    - button "More actions" [ref=e1017]
+            - button "Show more" [ref=e1024] [cursor=pointer]
+          - generic [ref=e1029] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1030]:
+              - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THF_3J7Cvhi07zE3vrDl-y5Y
+              - generic [ref=e1032]: 16 lessons
+            - generic [ref=e1044]:
+              - generic [ref=e1045]:
+                - heading [level=3] [ref=e1046]:
+                  - link "Postman by Bakkappa N" [ref=e1047]:
+                    - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THF_3J7Cvhi07zE3vrDl-y5Y
+                - generic [ref=e1049]:
+                  - group [ref=e1050]:
+                    - link "Testers Talk" [ref=e1053]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1056]:
+                      - /url: /@testerstalk
+                  - group [ref=e1057]
+                  - group [ref=e1058]:
+                    - link "API Testing Postman Tutorial Full Course 2024 · 2:43:38" [ref=e1060]:
+                      - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THF_3J7Cvhi07zE3vrDl-y5Y
+                  - group [ref=e1061]:
+                    - link "Postman Collections by Testers Talk | GitHub Repository · 2:03" [ref=e1063]:
+                      - /url: /watch?v=HNtgl4KHW7k&list=PLUeDIlio4THF_3J7Cvhi07zE3vrDl-y5Y
+                  - group [ref=e1064]:
+                    - link "View full playlist" [ref=e1067]:
+                      - /url: /playlist?list=PLUeDIlio4THF_3J7Cvhi07zE3vrDl-y5Y
+                  - group [ref=e1068]:
+                    - generic [ref=e1069]: Postman by Bakkappa N Postman API Testing Tutorial Full Course
+              - button "More actions" [ref=e1072]
+          - generic [ref=e1077] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1078]:
+              - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGcgNP3_Ocb_I_l4ITai5QT
+              - generic [ref=e1080]: 16 lessons
+            - generic [ref=e1092]:
+              - generic [ref=e1093]:
+                - heading [level=3] [ref=e1094]:
+                  - link "Postman by Testers Talk☑️" [ref=e1095]:
+                    - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGcgNP3_Ocb_I_l4ITai5QT
+                - generic [ref=e1097]:
+                  - group [ref=e1098]:
+                    - link "Testers Talk" [ref=e1101]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1104]:
+                      - /url: /@testerstalk
+                  - group [ref=e1105]
+                  - group [ref=e1106]:
+                    - link "API Testing Postman Tutorial Full Course 2024 · 2:43:38" [ref=e1108]:
+                      - /url: /watch?v=QKBa8lt5Wfo&list=PLUeDIlio4THGcgNP3_Ocb_I_l4ITai5QT
+                  - group [ref=e1109]:
+                    - link "Postman API Testing Tutorial Chapter-01 | Postman API Testing Tutorial for Beginners · 34:11" [ref=e1111]:
+                      - /url: /watch?v=Yi2J-AJiFMs&list=PLUeDIlio4THGcgNP3_Ocb_I_l4ITai5QT
+                  - group [ref=e1112]:
+                    - link "View full playlist" [ref=e1115]:
+                      - /url: /playlist?list=PLUeDIlio4THGcgNP3_Ocb_I_l4ITai5QT
+                  - group [ref=e1116]:
+                    - generic [ref=e1117]: "Postman by Testers Talk postman tutorial postman api testing tutorial postman for beginners #apitesting #postman #restapi #restapitesting #testng #testautomation #testerstalk #automationframework #bdd #tutorial #softwaretesting #qa #interview"
+              - button "More actions" [ref=e1120]
+          - generic [ref=e1125] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1126]:
+              - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+              - generic [ref=e1128]: 111 videos
+            - generic [ref=e1140]:
+              - generic [ref=e1141]:
+                - heading [level=3] [ref=e1142]:
+                  - link "Playwright TypeScript by Testers Talk ✅" [ref=e1143]:
+                    - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                - generic [ref=e1145]:
+                  - group [ref=e1146]:
+                    - link "Testers Talk" [ref=e1149]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1152]:
+                      - /url: /@testerstalk
+                  - group [ref=e1153]
+                  - group [ref=e1154]:
+                    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial · 8:55:10" [ref=e1156]:
+                      - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                  - group [ref=e1157]:
+                    - link "#2 Advanced Playwright TypeScript Tutorial Full Course 2025 | Playwright Automation Tutorial · 2:22:14" [ref=e1159]:
+                      - /url: /watch?v=YfRazDhi9Fw&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                  - group [ref=e1160]:
+                    - link "View full playlist" [ref=e1163]:
+                      - /url: /playlist?list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                  - group [ref=e1164]:
+                    - generic [ref=e1165]: "Playwright TypeScript by Testers talk, Playwright TypeScript Fixtures, Playwright TypeScript Locators, Playwright TypeScript Page Object Model, Playwright TypeScript Setup, Playwright with TypeScript Automation Step by Step, Playwright with TypeScript Full Course 2025, Playwright with TypeScript Installation, Playwright with TypeScript POM, Playwright with TypeScript For Beginners, Playwright with TypeScript Automation, Playwright with TypeScript Framework, Playwright Tutorial TypeScript, Playwright with TypeScript PDF, Playwright with TypeScript Interview Questions & Answers, Playwright Automation with TypeScript, Playwright TypeScript Automation Framework GitHub, Playwright TypeScript Automation, Playwright Automation using TypeScript, Playwright with TypeScript Tutorial for Beginners, Playwright with TypeScript GitHub, Playwright with TypeScript Course, Playwright Automation TypeScript, Playwright TypeScript Automation Tutorial, Playwright TypeScript Tutorial #micrsoftplaywright #Playwright #TypeScript #PlaywrightTesting #PlaywrightTutorial #PlaywrightAutomation #AutomationTesting #TestAutomation #Selenium #Cypress #QA #SDET #SoftwareTesting #WebDevelopment #JavaScript #Java #Python #WebDev #TestersTalk #BakkappaN"
+              - button "More actions" [ref=e1168]
+          - generic [ref=e1173]:
+            - link [aria-hidden] [ref=e1175] [cursor=pointer]:
+              - /url: /watch?v=lM-lqPun9P8&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+            - generic [ref=e1177] [cursor=pointer]:
+              - generic [ref=e1178]:
+                - generic [ref=e1179]:
+                  - heading [level=3] [ref=e1180]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 1 hour, 59 minutes" [ref=e1181]:
+                      - /url: /watch?v=lM-lqPun9P8&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+                      - text: "#2 Playwright API Testing Tutorial Crash Course 2024"
+                  - button "Action menu" [ref=e1185]
+                - generic [ref=e1191]:
+                  - generic [ref=e1192]: 64K
+                  - generic [ref=e1193]: •2y ago
+              - generic [ref=e1194]:
+                - link "Go to channel Testers Talk" [ref=e1195]:
+                  - /url: /@testerstalk
+                - link "Testers Talk" [ref=e1200]:
+                  - /url: /@testerstalk
+              - generic [ref=e1201]:
+                - generic [ref=e1202]: Playwright API Testing - Playwright enables reliable end-to-end testing for modern web apps. Playwright is an open-source ...
+                - tooltip "tooltip"
+              - generic [ref=e1205]:
+                - generic [ref=e1206]:
+                  - generic [ref=e1209]: 15 chapters
+                  - button "Playwright API Testing | Setup playwright api testing | Postman collections Playwright github repo | Create POST api request in playwright | Validate status code in playwright | Validate api response in playwright | Playwright Post api request | Playwright Post api request using dynamic request body | Post api request using dynamic json in playwright | Get api request in playwright | Query parameters in playwright | Playwright Put api request | Patch api request in playwright | Playwright Delete api request | Allure report with Playwright" [ref=e1211]
+                - button "More" [ref=e1216]
+          - generic [ref=e1221] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1222]:
+              - /url: /watch?v=vHgjTkSn778&list=PLUeDIlio4THGoIiG08rxjVl3ztr6qUOp1
+              - generic [ref=e1224]: 23 lessons
+            - generic [ref=e1236]:
+              - generic [ref=e1237]:
+                - heading [level=3] [ref=e1238]:
+                  - link "API Automtion Testing Using Rest Assured(BDD Approach)" [ref=e1239]:
+                    - /url: /watch?v=vHgjTkSn778&list=PLUeDIlio4THGoIiG08rxjVl3ztr6qUOp1
+                - generic [ref=e1241]:
+                  - group [ref=e1242]:
+                    - link "Testers Talk" [ref=e1245]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1248]:
+                      - /url: /@testerstalk
+                  - group [ref=e1249]
+                  - group [ref=e1250]:
+                    - link "Rest Assured API Automation Framework GitHub Repository · 0:51" [ref=e1252]:
+                      - /url: /watch?v=vHgjTkSn778&list=PLUeDIlio4THGoIiG08rxjVl3ztr6qUOp1
+                  - group [ref=e1253]:
+                    - link "Advanced REST Assured API Automation Framework Full Course 2024 · 3:15:25" [ref=e1255]:
+                      - /url: /watch?v=kay86__5eTg&list=PLUeDIlio4THGoIiG08rxjVl3ztr6qUOp1&pp=0gcJCRYF0aJEHMZM
+                  - group [ref=e1256]:
+                    - link "View full playlist" [ref=e1259]:
+                      - /url: /playlist?list=PLUeDIlio4THGoIiG08rxjVl3ztr6qUOp1
+                  - group [ref=e1260]:
+                    - generic [ref=e1261]: "API Automtion Testing Using Rest Assured(BDD Approach) #restassured #apitesting #api #automationtesting #testautomation #testerstalk #testng #bdd #beginner #java #testng"
+              - button "More actions" [ref=e1264]
+          - generic [ref=e1269] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1270]:
+              - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+              - generic [ref=e1272]: 82 lessons
+            - generic [ref=e1284]:
+              - generic [ref=e1285]:
+                - heading [level=3] [ref=e1286]:
+                  - link "Playwright with JavaScript by Testers Talk ✅" [ref=e1287]:
+                    - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                - generic [ref=e1289]:
+                  - group [ref=e1290]:
+                    - link "Testers Talk" [ref=e1293]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1296]:
+                      - /url: /@testerstalk
+                  - group [ref=e1297]
+                  - group [ref=e1298]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=e1300]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                  - group [ref=e1301]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=e1303]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                  - group [ref=e1304]:
+                    - link "View full playlist" [ref=e1307]:
+                      - /url: /playlist?list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                  - group [ref=e1308]:
+                    - generic [ref=e1309]: Playwright JavaScript by Testers Talk | Playwright with JavaScript by Testers Talk | Playwright Automation Tutorials | Playwright Full Course | Playwright Tutorials | Microsoft Playwright Testing Tutorial
+              - button "More actions" [ref=e1312]
+          - generic [ref=e1317] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1318]:
+              - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THHm0M13lxr5FJCdPVeYgdjq
+              - generic [ref=e1320]: 15 videos
+            - generic [ref=e1332]:
+              - generic [ref=e1333]:
+                - heading [level=3] [ref=e1334]:
+                  - link "Full Courses by Testers Talk" [ref=e1335]:
+                    - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THHm0M13lxr5FJCdPVeYgdjq
+                - generic [ref=e1337]:
+                  - group [ref=e1338]:
+                    - link "Testers Talk" [ref=e1341]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1344]:
+                      - /url: /@testerstalk
+                  - group [ref=e1345]
+                  - group [ref=e1346]:
+                    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial · 8:55:10" [ref=e1348]:
+                      - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THHm0M13lxr5FJCdPVeYgdjq
+                  - group [ref=e1349]:
+                    - link "#4 Step-by-Step Guide To Integrate Playwright with CICD Tools(Jenkins,Azure DevOps & GitHub Actions) · 1:55:15" [ref=e1351]:
+                      - /url: /watch?v=D44k45N6S58&list=PLUeDIlio4THHm0M13lxr5FJCdPVeYgdjq
+                  - group [ref=e1352]:
+                    - link "View full playlist" [ref=e1355]:
+                      - /url: /playlist?list=PLUeDIlio4THHm0M13lxr5FJCdPVeYgdjq
+                  - group [ref=e1356]:
+                    - generic [ref=e1357]: Full Courses by Testers Talk
+              - button "More actions" [ref=e1360]
+          - generic [ref=e1365]:
+            - link [aria-hidden] [ref=e1367] [cursor=pointer]:
+              - /url: /watch?v=QKBa8lt5Wfo&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+            - generic [ref=e1369] [cursor=pointer]:
+              - generic [ref=e1370]:
+                - generic [ref=e1371]:
+                  - heading [level=3] [ref=e1372]:
+                    - link "API Testing Postman Tutorial Full Course 2024 2 hours, 43 minutes" [ref=e1373]:
+                      - /url: /watch?v=QKBa8lt5Wfo&pp=ygUbQVBJIFRlc3RpbmcgYnkgVGVzdGVycyBUYWxr
+                      - text: API Testing Postman Tutorial Full Course 2024
+                  - button "Action menu" [ref=e1377]
+                - generic [ref=e1383]:
+                  - generic [ref=e1384]: 178K
+                  - generic [ref=e1385]: •3y ago
+              - generic [ref=e1386]:
+                - link "Go to channel Testers Talk" [ref=e1387]:
+                  - /url: /@testerstalk
+                - link "Testers Talk" [ref=e1392]:
+                  - /url: /@testerstalk
+              - generic [ref=e1393]:
+                - generic [ref=e1394]: "API Testing Postman Tutorial Full Course | Postman Tutorial | Rest API Testing Tutorial | Restful Webservices #apitesting ..."
+                - tooltip "tooltip"
+              - generic [ref=e1397]:
+                - generic [ref=e1398]:
+                  - generic [ref=e1401]: 75 chapters
+                  - button [ref=e1403]
+                - button "More" [ref=e1408]
+          - generic [ref=e1413] [cursor=pointer]:
+            - link [aria-hidden] [ref=e1414]:
+              - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGGXbOOc4Rt04gXWAuovKYZ
+              - generic [ref=e1416]: 8 videos
+            - generic [ref=e1428]:
+              - generic [ref=e1429]:
+                - heading [level=3] [ref=e1430]:
+                  - link "Playwright JS/TS Automation Testing from Scratch" [ref=e1431]:
+                    - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGGXbOOc4Rt04gXWAuovKYZ
+                - generic [ref=e1433]:
+                  - group [ref=e1434]:
+                    - link "Testers Talk" [ref=e1437]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=e1440]:
+                      - /url: /@testerstalk
+                  - group [ref=e1441]
+                  - group [ref=e1442]:
+                    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial · 8:55:10" [ref=e1444]:
+                      - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGGXbOOc4Rt04gXWAuovKYZ
+                  - group [ref=e1445]:
+                    - link "#2 Advanced Playwright TypeScript Tutorial Full Course 2025 | Playwright Automation Tutorial · 2:22:14" [ref=e1447]:
+                      - /url: /watch?v=YfRazDhi9Fw&list=PLUeDIlio4THGGXbOOc4Rt04gXWAuovKYZ
+                  - group [ref=e1448]:
+                    - link "View full playlist" [ref=e1451]:
+                      - /url: /playlist?list=PLUeDIlio4THGGXbOOc4Rt04gXWAuovKYZ
+                  - group [ref=e1452]:
+                    - generic [ref=e1453]: "Playwright JS/TS Automation Testing from Scratch, Test Automation with Playwright, Playwright with TypeScript - 2025, Learn Playwright with TypeScript, Playwright TypeScript Locators, Playwright TypeScript Page Object Model, Playwright TypeScript Setup, Playwright with TypeScript Automation Step by Step, Playwright with TypeScript Full Course 2025, Playwright with TypeScript Installation, Playwright with TypeScript POM, Playwright with TypeScript For Beginners, Playwright with TypeScript Automation, Playwright with TypeScript Framework, Playwright Tutorial TypeScript, Playwright with TypeScript PDF, Playwright with TypeScript Interview Questions & Answers, Playwright Automation with TypeScript, Playwright TypeScript Automation Framework GitHub, Playwright TypeScript Automation, Playwright Automation using TypeScript, Playwright with TypeScript Tutorial for Beginners, Playwright with TypeScript GitHub, Playwright with TypeScript Course, Playwright Automation TypeScript, Playwright TypeScript Automation Tutorial, Playwright TypeScript Tutorial #micrsoftplaywright #Playwright #TypeScript #PlaywrightTesting #PlaywrightTutorial #PlaywrightAutomation #AutomationTesting #TestAutomation #Selenium #Cypress #QA #SDET #SoftwareTesting #WebDevelopment #JavaScript #Java #Python #WebDev #TestersTalk #BakkappaN"
+              - button "More actions" [ref=e1456]
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | 
+  3  | import {parse} from 'csv-parse/sync';
+  4  | import fs from 'fs';
+  5  | import path from 'path';
+  6  | 
+  7  | type TestRecords = {
+  8  |     Skill1 : String,
+  9  |     Skill2 : String
+  10 | }
+  11 | 
+  12 | const records = parse(
+  13 |     fs.readFileSync(path.join(__dirname,'../../test-data/qa/testdata.csv')),
+  14 |     {
+  15 |         columns : true,
+  16 |         skip_empty_lines : true
+  17 |     }
+  18 | ) as TestRecords[];
+  19 | 
+  20 | for (const record of records) {
+  21 |     
+  22 |     test(`Data Driven Testing Using CSV file in playwright : ${record.Skill2}`, async ({ page }) => {
+  23 |   await page.goto('https://www.youtube.com/');
+  24 |   await page.getByRole('combobox', { name: 'Search' }).click();
+  25 |   await page.getByRole('combobox', { name: 'Search' }).fill(record.Skill2);
+  26 |   await page.getByRole('combobox', { name: 'Search' }).press('Enter');
+> 27 |   await page.getByRole('link', { name: record.Skill2 }).click();
+     |                                                         ^ Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'API Testing by Testers Talk' }) resolved to 2 elements:
+  28 |   await expect(page.getByRole('link', { name: record.Skill2 })).toBeVisible();
+  29 | });
+  30 | }
+  31 | 
+  32 | 
+  33 | 
+  34 | 
+```

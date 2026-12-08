@@ -1,0 +1,26 @@
+POST API Response : {
+  "bookingid": 3170,
+  "booking": {
+    "firstname": "Estel",
+    "lastname": "Bode",
+    "totalprice": 3846,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2025-01-25",
+      "checkout": "2025-01-27"
+    },
+    "additionalneeds": "breakfast"
+  }
+}
+Booking Id : 3170
+GET API Response : {
+  "firstname": "Estel",
+  "lastname": "Bode",
+  "totalprice": 3846,
+  "depositpaid": true,
+  "bookingdates": {
+    "checkin": "2025-01-25",
+    "checkout": "2025-01-27"
+  },
+  "additionalneeds": "breakfast"
+}

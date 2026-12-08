@@ -1,0 +1,145 @@
+POST API Response : {
+  "bookingid": 3917,
+  "booking": {
+    "firstname": "Dagmar",
+    "lastname": "Keebler",
+    "totalprice": 6075,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2025-01-25",
+      "checkout": "2025-01-27"
+    },
+    "additionalneeds": "breakfast"
+  }
+}
+Booking Id : 3917
+GET API Response : [
+  {
+    "bookingid": 3917
+  }
+]
+Token : 313374a7fc2d0ba
+PATCH API Response : {
+  "_apiName": "APIResponse",
+  "_request": {
+    "_type": "APIRequestContext",
+    "_guid": "request-context@db578320d550b132fbf67117523d0551"
+  },
+  "_initializer": {
+    "fetchUid": "6b27ec0106f313902241d0cf70d75543",
+    "url": "https://restful-booker.herokuapp.com/booking/3917",
+    "status": 200,
+    "statusText": "OK",
+    "headers": [
+      {
+        "name": "Content-Length",
+        "value": "180"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json; charset=utf-8"
+      },
+      {
+        "name": "Date",
+        "value": "Sun, 06 Dec 2026 07:18:30 GMT"
+      },
+      {
+        "name": "Etag",
+        "value": "W/\"b4-0rIOp10OaFCIzbq3G0KI1JemvFQ\""
+      },
+      {
+        "name": "Nel",
+        "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+      },
+      {
+        "name": "Report-To",
+        "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=9Y0unXxUZyZCXtkG6xDBEyF6J%2FMQE8xttPnx0lB6E%2BA%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796541510\"}],\"max_age\":3600}"
+      },
+      {
+        "name": "Reporting-Endpoints",
+        "value": "heroku-nel=\"https://nel.heroku.com/reports?s=9Y0unXxUZyZCXtkG6xDBEyF6J%2FMQE8xttPnx0lB6E%2BA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796541510\""
+      },
+      {
+        "name": "Server",
+        "value": "Heroku"
+      },
+      {
+        "name": "Via",
+        "value": "1.1 heroku-router"
+      },
+      {
+        "name": "X-Powered-By",
+        "value": "Express"
+      }
+    ],
+    "securityDetails": {
+      "issuer": "Amazon RSA 2048 M01",
+      "protocol": "TLSv1.3",
+      "subjectName": "*.herokuapp.com",
+      "validFrom": 1792972800,
+      "validTo": 1810079999
+    },
+    "serverAddr": {
+      "ipAddress": "99.83.176.110",
+      "port": 443
+    },
+    "timing": {
+      "startTime": 1796541510285,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.875,
+      "responseStart": 470.7399999999907
+    },
+    "responseEndTiming": 471.0800000000163
+  },
+  "_headers": {
+    "_headersMap": {
+      "_map": {}
+    },
+    "_headersArray": [
+      {
+        "name": "Content-Length",
+        "value": "180"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json; charset=utf-8"
+      },
+      {
+        "name": "Date",
+        "value": "Sun, 06 Dec 2026 07:18:30 GMT"
+      },
+      {
+        "name": "Etag",
+        "value": "W/\"b4-0rIOp10OaFCIzbq3G0KI1JemvFQ\""
+      },
+      {
+        "name": "Nel",
+        "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+      },
+      {
+        "name": "Report-To",
+        "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=9Y0unXxUZyZCXtkG6xDBEyF6J%2FMQE8xttPnx0lB6E%2BA%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796541510\"}],\"max_age\":3600}"
+      },
+      {
+        "name": "Reporting-Endpoints",
+        "value": "heroku-nel=\"https://nel.heroku.com/reports?s=9Y0unXxUZyZCXtkG6xDBEyF6J%2FMQE8xttPnx0lB6E%2BA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796541510\""
+      },
+      {
+        "name": "Server",
+        "value": "Heroku"
+      },
+      {
+        "name": "Via",
+        "value": "1.1 heroku-router"
+      },
+      {
+        "name": "X-Powered-By",
+        "value": "Express"
+      }
+    ]
+  }
+}

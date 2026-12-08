@@ -1,0 +1,145 @@
+POST API Response : {
+  "bookingid": 1745,
+  "booking": {
+    "firstname": "Gunnar",
+    "lastname": "Connelly",
+    "totalprice": 3747,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2025-01-25",
+      "checkout": "2025-01-27"
+    },
+    "additionalneeds": "breakfast"
+  }
+}
+Booking Id : 1745
+GET API Response : [
+  {
+    "bookingid": 1745
+  }
+]
+Token : d00b607f0ba7718
+PUT API Response : {
+  "_apiName": "APIResponse",
+  "_request": {
+    "_type": "APIRequestContext",
+    "_guid": "request-context@b5c24fdeb844f25dc7faa74d3eadda44"
+  },
+  "_initializer": {
+    "fetchUid": "ba5509470926a33c4b8619e90faea7ad",
+    "url": "https://restful-booker.herokuapp.com/booking/1745",
+    "status": 200,
+    "statusText": "OK",
+    "headers": [
+      {
+        "name": "Content-Length",
+        "value": "175"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json; charset=utf-8"
+      },
+      {
+        "name": "Date",
+        "value": "Sat, 05 Dec 2026 16:44:07 GMT"
+      },
+      {
+        "name": "Etag",
+        "value": "W/\"af-udKjUp7HYGSFn7KLdB9kRjg7Iy8\""
+      },
+      {
+        "name": "Nel",
+        "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+      },
+      {
+        "name": "Report-To",
+        "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tJba3GyoEcV22P0h%2FLfQaPm2IuSSScE%2FrKmJILXdhIA%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796489047\"}],\"max_age\":3600}"
+      },
+      {
+        "name": "Reporting-Endpoints",
+        "value": "heroku-nel=\"https://nel.heroku.com/reports?s=tJba3GyoEcV22P0h%2FLfQaPm2IuSSScE%2FrKmJILXdhIA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796489047\""
+      },
+      {
+        "name": "Server",
+        "value": "Heroku"
+      },
+      {
+        "name": "Via",
+        "value": "1.1 heroku-router"
+      },
+      {
+        "name": "X-Powered-By",
+        "value": "Express"
+      }
+    ],
+    "securityDetails": {
+      "issuer": "Amazon RSA 2048 M01",
+      "protocol": "TLSv1.3",
+      "subjectName": "*.herokuapp.com",
+      "validFrom": 1792972800,
+      "validTo": 1810079999
+    },
+    "serverAddr": {
+      "ipAddress": "13.248.162.64",
+      "port": 443
+    },
+    "timing": {
+      "startTime": 1796489047283,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.9700000006705523,
+      "responseStart": 326.93600000068545
+    },
+    "responseEndTiming": 327.61600000038743
+  },
+  "_headers": {
+    "_headersMap": {
+      "_map": {}
+    },
+    "_headersArray": [
+      {
+        "name": "Content-Length",
+        "value": "175"
+      },
+      {
+        "name": "Content-Type",
+        "value": "application/json; charset=utf-8"
+      },
+      {
+        "name": "Date",
+        "value": "Sat, 05 Dec 2026 16:44:07 GMT"
+      },
+      {
+        "name": "Etag",
+        "value": "W/\"af-udKjUp7HYGSFn7KLdB9kRjg7Iy8\""
+      },
+      {
+        "name": "Nel",
+        "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+      },
+      {
+        "name": "Report-To",
+        "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tJba3GyoEcV22P0h%2FLfQaPm2IuSSScE%2FrKmJILXdhIA%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796489047\"}],\"max_age\":3600}"
+      },
+      {
+        "name": "Reporting-Endpoints",
+        "value": "heroku-nel=\"https://nel.heroku.com/reports?s=tJba3GyoEcV22P0h%2FLfQaPm2IuSSScE%2FrKmJILXdhIA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796489047\""
+      },
+      {
+        "name": "Server",
+        "value": "Heroku"
+      },
+      {
+        "name": "Via",
+        "value": "1.1 heroku-router"
+      },
+      {
+        "name": "X-Powered-By",
+        "value": "Express"
+      }
+    ]
+  }
+}

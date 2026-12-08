@@ -1,0 +1,782 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Chapter05\02_DataDrivenTestingUsingJSON.spec.ts >> Data Driven Testing Using JSON file in playwright : JavaScript by Testers Talk
+- Location: tests\Chapter05\02_DataDrivenTestingUsingJSON.spec.ts:23:9
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'JavaScript by Testers Talk' }) resolved to 2 elements:
+    1) <a class="ytLockupMetadataViewModelTitle" href="/watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFLrS29tJnP9yz-QKhn4mdB">…</a> aka getByRole('link', { name: 'JavaScript by Testers Talk☑️', exact: true })
+    2) <a class="ytLockupMetadataViewModelTitle" href="/watch?v=2poXBtifpzA&list=PLUeDIlio4THFSOUcVo_Cfam8I_IO483mV">…</a> aka getByRole('link', { name: 'Playwright JavaScript by' })
+
+Call log:
+  - waiting for getByRole('link', { name: 'JavaScript by Testers Talk' })
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f15e2]:
+  - banner [ref=f15e4]:
+    - generic [ref=f15e6]:
+      - generic [ref=f15e7]:
+        - button "Guide" [active] [ref=f15e9] [cursor=pointer]
+        - generic [ref=f15e13]:
+          - link "YouTube Home" [ref=f15e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f15e20]: IN
+        - button "Skip navigation" [ref=f15e24] [cursor=pointer]
+      - generic [ref=f15e28]:
+        - search [ref=f15e29]:
+          - generic [ref=f15e31]:
+            - generic [ref=f15e32]:
+              - combobox "Search" [ref=f15e34]: JavaScript by Testers Talk
+              - button "Clear search query" [ref=f15e36] [cursor=pointer]
+            - button "Search" [ref=f15e43] [cursor=pointer]
+        - generic [ref=f15e48]:
+          - button "Search with your voice" [ref=f15e50] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f15e55]:
+        - button "Settings" [ref=f15e60] [cursor=pointer]
+        - link "Sign in" [ref=f15e66] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3D%252Fresults%253Fsearch_query%253DJavaScript%252Bby%252BTesters%252BTalk&hl=en&ec=65620
+  - navigation [ref=f15e70]:
+    - generic [ref=f15e71]:
+      - link "Home" [ref=f15e73] [cursor=pointer]:
+        - /url: /
+      - link "Shorts" [ref=f15e79] [cursor=pointer]:
+        - /url: /shorts/
+      - link "Subscriptions" [ref=f15e85] [cursor=pointer]:
+        - /url: /feed/subscriptions
+      - link "You" [ref=f15e91] [cursor=pointer]:
+        - /url: /feed/you
+  - generic [ref=f15e96]:
+    - text: •
+    - main [ref=f15e97]:
+      - generic [ref=f15e98]:
+        - generic [ref=f15e100]:
+          - tablist [ref=f15e105]:
+            - tab "All" [selected] [ref=f15e108] [cursor=pointer]
+            - tab "Shorts" [ref=f15e113] [cursor=pointer]
+            - tab "Unwatched" [ref=f15e118] [cursor=pointer]
+            - tab "Videos" [ref=f15e123] [cursor=pointer]
+            - tab "Recently uploaded" [ref=f15e128] [cursor=pointer]
+            - tab "Live" [ref=f15e133] [cursor=pointer]
+          - generic [ref=f15e137]:
+            - button "Search filters" [ref=f15e139] [cursor=pointer]:
+              - generic: Filters
+            - tooltip "tooltip"
+        - generic [ref=f15e148]:
+          - generic [ref=f15e161] [cursor=pointer]:
+            - generic [ref=f15e162]:
+              - link "Agentic coding for all" [ref=f15e165]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=Cs85zAMwCa7OzEbz6jMwPkvyQ4AL6iraCiwHr29SBxBZkEAEgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB_p6k6ESoAwTIAwqqBK0CT9AYYYTycoqcBRXXs-XsbgE7Dbb1rPcAf-hGERDMOixILoKnRanzGhiqO5QIeS1NS5_28tDi0FoPTBUnc9eOtum_0oz1ZHqleTKqzWcScIX4GGrNAm47gH-_9z4t39_9o1s8mu3HmeCy8JV3F9MK4c1Nm43eWUHsOWr4dxIMifwhxytMik92qA03vh8Ewv9US3wi26ZYgxxlSoQVxerYuJS8-YfR47-oFiDFCZkEYov4qn2ueEtvwXvxFk09lWjfvbWmsmX-J3EIkZgEM3ayCTyAZJLO0cbXFGlI-9HHyuCCcXzwikZiT2Pc6oviHcgCJ6D2NW9L2G1dYl96Cb6So8weE7-ei7gPJDdfgt4VYup-Ed4uKNpyXLwsTGFUZIWFzn4gtAFCQIzRIextH4gF6Y3VlFuSBQgIE3igjPqDIKAGboAHvoiE2R-QBwSoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAe-2bECqAe_2bECqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbEC0gguCIBBEAEYXjICggI6D4BCgMCAgICAgIACqoCAGEjZoNI1UBRY-KK96rabmANgAZoJG2h0dHBzOi8vYW50aWdyYXZpdHkuZ29vZ2xlL7EJV9dcr77hox7ICQDICYoCmAsBugs6CAMQBRgEIAgoATAcQAFIAFhOYABoAHABiAEAmAEBogEICgCoAgHYAgLYAQGAAgGIAgW6AwV2aXNpbtALEqIMNCoGCgTw37ECaiUKI2NvbS5nb29nbGUuYW5kcm9pZC5hcHBzLmFudGlncmF2aXR5eACIAQDSDAIQAdoMJgoLEICY-tOM6oaGhwESAgEDGg0Y6Y3VlFsg5uyI6uYFQAFKAhAfmg0BEqoNAklOyA0B0g1DaHR0cHM6Ly9hbnRpZ3Jhdml0eS5nb29nbGUvP2dhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yNDQ3MDk2Mzk0NbgT____________AYgUArAUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRcZ2fCuuGuRZroXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=EAIaIQobChMIs7O96rabmAMVPD2DAx0SPgQsEAEYASAAEgIjS_D_BwE&num=1&cid=CAASwgHkaMMpKDZLxvgHusYecwd1Lx0kXIDYHdrDy075lvlyqM77lIi0exWmTW6eV0F2zC1NPTtpuVhVin3nxGN_uNA-_1JqZk-M-v6-hkvQkE_Dcr2qKgud8BR9zeoZ0CfbQtNOVlhkMxXQ87icZp_8ogP2zSsWMO8xjMCiNLwsOd1GvPm730nG9W6oXZ98DpdcjSAXB_p_8KXeJcq0yxxgtp6fAEDIDBksN7XGtUHL368fV8XKXrFA6-ZrGu-rUgOgxBrqfg&sig=AOD64_3IXxngKQGy6sY5-gsZ_wR_pt08nA&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - link "Agents from plan to launch." [ref=f15e168]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=Cs85zAMwCa7OzEbz6jMwPkvyQ4AL6iraCiwHr29SBxBZkEAEgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB_p6k6ESoAwTIAwqqBK0CT9AYYYTycoqcBRXXs-XsbgE7Dbb1rPcAf-hGERDMOixILoKnRanzGhiqO5QIeS1NS5_28tDi0FoPTBUnc9eOtum_0oz1ZHqleTKqzWcScIX4GGrNAm47gH-_9z4t39_9o1s8mu3HmeCy8JV3F9MK4c1Nm43eWUHsOWr4dxIMifwhxytMik92qA03vh8Ewv9US3wi26ZYgxxlSoQVxerYuJS8-YfR47-oFiDFCZkEYov4qn2ueEtvwXvxFk09lWjfvbWmsmX-J3EIkZgEM3ayCTyAZJLO0cbXFGlI-9HHyuCCcXzwikZiT2Pc6oviHcgCJ6D2NW9L2G1dYl96Cb6So8weE7-ei7gPJDdfgt4VYup-Ed4uKNpyXLwsTGFUZIWFzn4gtAFCQIzRIextH4gF6Y3VlFuSBQgIE3igjPqDIKAGboAHvoiE2R-QBwSoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAe-2bECqAe_2bECqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbEC0gguCIBBEAEYXjICggI6D4BCgMCAgICAgIACqoCAGEjZoNI1UBRY-KK96rabmANgAZoJG2h0dHBzOi8vYW50aWdyYXZpdHkuZ29vZ2xlL7EJV9dcr77hox7ICQDICYoCmAsBugs6CAMQBRgEIAgoATAcQAFIAFhOYABoAHABiAEAmAEBogEICgCoAgHYAgLYAQGAAgGIAgW6AwV2aXNpbtALEqIMNCoGCgTw37ECaiUKI2NvbS5nb29nbGUuYW5kcm9pZC5hcHBzLmFudGlncmF2aXR5eACIAQDSDAIQAdoMJgoLEICY-tOM6oaGhwESAgEDGg0Y6Y3VlFsg5uyI6uYFQAFKAhAfmg0BEqoNAklOyA0B0g1DaHR0cHM6Ly9hbnRpZ3Jhdml0eS5nb29nbGUvP2dhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yNDQ3MDk2Mzk0NbgT____________AYgUArAUA8AVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRcZ2fCuuGuRZroXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=EAIaIQobChMIs7O96rabmAMVPD2DAx0SPgQsEAEYASAAEgIjS_D_BwE&num=1&cid=CAASwgHkaMMpKDZLxvgHusYecwd1Lx0kXIDYHdrDy075lvlyqM77lIi0exWmTW6eV0F2zC1NPTtpuVhVin3nxGN_uNA-_1JqZk-M-v6-hkvQkE_Dcr2qKgud8BR9zeoZ0CfbQtNOVlhkMxXQ87icZp_8ogP2zSsWMO8xjMCiNLwsOd1GvPm730nG9W6oXZ98DpdcjSAXB_p_8KXeJcq0yxxgtp6fAEDIDBksN7XGtUHL368fV8XKXrFA6-ZrGu-rUgOgxBrqfg&sig=AOD64_3IXxngKQGy6sY5-gsZ_wR_pt08nA&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - generic [ref=f15e169]:
+                - generic [ref=f15e171]:
+                  - generic [ref=f15e172]: Sponsored
+                  - text: ·
+                - generic [ref=f15e173]: Google Antigravity
+            - button "My Ad Center" [ref=f15e177]
+          - generic [ref=f15e182] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e183]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFLrS29tJnP9yz-QKhn4mdB
+              - generic [ref=f15e185]: 38 lessons
+            - generic [ref=f15e197]:
+              - generic [ref=f15e198]:
+                - heading [level=3] [ref=f15e199]:
+                  - link "JavaScript by Testers Talk☑️" [ref=f15e200]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFLrS29tJnP9yz-QKhn4mdB
+                - generic [ref=f15e202]:
+                  - group [ref=f15e203]:
+                    - link "Testers Talk" [ref=f15e206]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e209]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e210]
+                  - group [ref=f15e211]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e213]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFLrS29tJnP9yz-QKhn4mdB
+                  - group [ref=f15e214]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e216]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THFLrS29tJnP9yz-QKhn4mdB
+                  - group [ref=f15e217]:
+                    - link "View full playlist" [ref=f15e220]:
+                      - /url: /playlist?list=PLUeDIlio4THFLrS29tJnP9yz-QKhn4mdB
+                  - group [ref=f15e221]:
+                    - generic [ref=f15e222]: "JavaScript by Testers Talk #javascript #javascript_tutorial #javascriptinterview #programming #software #computer"
+              - button "More actions" [ref=f15e225]
+          - generic [ref=f15e230]:
+            - link [ref=f15e232] [cursor=pointer]:
+              - /url: /@testerstalk
+            - generic [ref=f15e235]:
+              - link "Testers Talk @testerstalk•31.7K subscribers Hi Friends Welcome to Testers Talk channel, Myself Bakkappa N. I have been working as QA SDET Automation Test Lead over a ..." [ref=f15e236] [cursor=pointer]:
+                - /url: /@testerstalk
+                - generic [ref=f15e237]:
+                  - generic [ref=f15e238]: Testers Talk
+                  - generic [ref=f15e242]: "@testerstalk•31.7K subscribers"
+                  - generic [ref=f15e243]: Hi Friends Welcome to Testers Talk channel, Myself Bakkappa N. I have been working as QA SDET Automation Test Lead over a ...
+              - link "Subscribe" [ref=f15e248] [cursor=pointer]:
+                - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3D%252Fresults%253Fsearch_query%253DJavaScript%252Bby%252BTesters%252BTalk%26continue_action%3DQUlxb01IYnVVZzFtS2lKX0JUZ0NBTi1jZ25OSnxBQnJ0NjlsRmxiZWE4N2Y0by1lbkRmU2oteDBNbjVzQVZtejJ4MHZFWUlEWllGNjlQSGpyazFYSnhQV3g5X0p6R2JpVUdEUVFsUVQ3RGE2ODRjSGRLOGZhVmxiSEpoZjNLYjV6SnNzTFZwcUxYZF9hX1A3c2tKLTNpTU9TZGRRNnlmVEpHZnU3OUZDckpsNlJLRklJR3ZlMldnTmFlUW1uaDZBYzZVeXZrTFo5WWZWcGlwN29SblB1ZkJJ&hl=en
+          - generic [ref=f15e253] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e254]:
+              - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THFSOUcVo_Cfam8I_IO483mV
+              - generic [ref=f15e256]: 82 videos
+            - generic [ref=f15e268]:
+              - generic [ref=f15e269]:
+                - heading [level=3] [ref=f15e270]:
+                  - link "Playwright JavaScript by Testers Talk☑️" [ref=f15e271]:
+                    - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THFSOUcVo_Cfam8I_IO483mV
+                - generic [ref=f15e273]:
+                  - group [ref=f15e274]:
+                    - link "Testers Talk" [ref=f15e277]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e280]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e281]
+                  - group [ref=f15e282]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=f15e284]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THFSOUcVo_Cfam8I_IO483mV
+                  - group [ref=f15e285]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=f15e287]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THFSOUcVo_Cfam8I_IO483mV
+                  - group [ref=f15e288]:
+                    - link "View full playlist" [ref=f15e291]:
+                      - /url: /playlist?list=PLUeDIlio4THFSOUcVo_Cfam8I_IO483mV
+                  - group [ref=f15e292]:
+                    - generic [ref=f15e293]: Playwright JavaScript by Testers Talk | Playwright with JavaScript by Testers Talk | Playwright Automation Tutorials | Playwright Full Course | Playwright Tutorials | Microsoft Playwright Testing Tutorial
+              - button "More actions" [ref=f15e296]
+          - generic [ref=f15e301] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e302]:
+              - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+              - generic [ref=f15e304]: 82 lessons
+            - generic [ref=f15e316]:
+              - generic [ref=f15e317]:
+                - heading [level=3] [ref=f15e318]:
+                  - link "Playwright with JavaScript by Testers Talk ✅" [ref=f15e319]:
+                    - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                - generic [ref=f15e321]:
+                  - group [ref=f15e322]:
+                    - link "Testers Talk" [ref=f15e325]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e328]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e329]
+                  - group [ref=f15e330]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=f15e332]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                  - group [ref=f15e333]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=f15e335]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                  - group [ref=f15e336]:
+                    - link "View full playlist" [ref=f15e339]:
+                      - /url: /playlist?list=PLUeDIlio4THHdUG8ygn-qzvc2XQpI3qzi
+                  - group [ref=f15e340]:
+                    - generic [ref=f15e341]: Playwright JavaScript by Testers Talk | Playwright with JavaScript by Testers Talk | Playwright Automation Tutorials | Playwright Full Course | Playwright Tutorials | Microsoft Playwright Testing Tutorial
+              - button "More actions" [ref=f15e344]
+          - generic [ref=f15e349] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e350]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFOC2qCbvLjHA9KJVoL7wPs
+              - generic [ref=f15e352]: 38 lessons
+            - generic [ref=f15e364]:
+              - generic [ref=f15e365]:
+                - heading [level=3] [ref=f15e366]:
+                  - link "JavaScript by Testers" [ref=f15e367]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFOC2qCbvLjHA9KJVoL7wPs
+                - generic [ref=f15e369]:
+                  - group [ref=f15e370]:
+                    - link "Testers Talk" [ref=f15e373]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e376]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e377]
+                  - group [ref=f15e378]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e380]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THFOC2qCbvLjHA9KJVoL7wPs
+                  - group [ref=f15e381]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e383]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THFOC2qCbvLjHA9KJVoL7wPs
+                  - group [ref=f15e384]:
+                    - link "View full playlist" [ref=f15e387]:
+                      - /url: /playlist?list=PLUeDIlio4THFOC2qCbvLjHA9KJVoL7wPs
+                  - group [ref=f15e388]:
+                    - generic [ref=f15e389]: JavaScript by Testers
+              - button "More actions" [ref=f15e392]
+          - generic [ref=f15e397] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e398]:
+              - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+              - generic [ref=f15e400]: 111 videos
+            - generic [ref=f15e412]:
+              - generic [ref=f15e413]:
+                - heading [level=3] [ref=f15e414]:
+                  - link "Playwright TypeScript by Testers Talk ✅" [ref=f15e415]:
+                    - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                - generic [ref=f15e417]:
+                  - group [ref=f15e418]:
+                    - link "Testers Talk" [ref=f15e421]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e424]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e425]
+                  - group [ref=f15e426]:
+                    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial · 8:55:10" [ref=f15e428]:
+                      - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                  - group [ref=f15e429]:
+                    - link "#2 Advanced Playwright TypeScript Tutorial Full Course 2025 | Playwright Automation Tutorial · 2:22:14" [ref=f15e431]:
+                      - /url: /watch?v=YfRazDhi9Fw&list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                  - group [ref=f15e432]:
+                    - link "View full playlist" [ref=f15e435]:
+                      - /url: /playlist?list=PLUeDIlio4THEXmQxNvKmdDxAVloGTHXMr
+                  - group [ref=f15e436]:
+                    - generic [ref=f15e437]: "Playwright TypeScript by Testers talk, Playwright TypeScript Fixtures, Playwright TypeScript Locators, Playwright TypeScript Page Object Model, Playwright TypeScript Setup, Playwright with TypeScript Automation Step by Step, Playwright with TypeScript Full Course 2025, Playwright with TypeScript Installation, Playwright with TypeScript POM, Playwright with TypeScript For Beginners, Playwright with TypeScript Automation, Playwright with TypeScript Framework, Playwright Tutorial TypeScript, Playwright with TypeScript PDF, Playwright with TypeScript Interview Questions & Answers, Playwright Automation with TypeScript, Playwright TypeScript Automation Framework GitHub, Playwright TypeScript Automation, Playwright Automation using TypeScript, Playwright with TypeScript Tutorial for Beginners, Playwright with TypeScript GitHub, Playwright with TypeScript Course, Playwright Automation TypeScript, Playwright TypeScript Automation Tutorial, Playwright TypeScript Tutorial #micrsoftplaywright #Playwright #TypeScript #PlaywrightTesting #PlaywrightTutorial #PlaywrightAutomation #AutomationTesting #TestAutomation #Selenium #Cypress #QA #SDET #SoftwareTesting #WebDevelopment #JavaScript #Java #Python #WebDev #TestersTalk #BakkappaN"
+              - button "More actions" [ref=f15e440]
+          - generic [ref=f15e445]:
+            - link [aria-hidden] [ref=f15e447] [cursor=pointer]:
+              - /url: /watch?v=ACUMZ3OkExQ&pp=ygUaSmF2YVNjcmlwdCBieSBUZXN0ZXJzIFRhbGs%3D
+            - generic [ref=f15e449] [cursor=pointer]:
+              - generic [ref=f15e450]:
+                - heading [level=3] [ref=f15e452]:
+                  - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners 4 hours, 30 minutes" [ref=f15e453]:
+                    - /url: /watch?v=ACUMZ3OkExQ&pp=ygUaSmF2YVNjcmlwdCBieSBUZXN0ZXJzIFRhbGs%3D
+                    - text: JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners
+                - generic [ref=f15e456]:
+                  - generic [ref=f15e457]: 14K
+                  - generic [ref=f15e458]: •3y ago
+              - generic [ref=f15e459]:
+                - link "Go to channel Testers Talk" [ref=f15e460]:
+                  - /url: /@testerstalk
+                - link "Testers Talk" [ref=f15e465]:
+                  - /url: /@testerstalk
+              - generic [ref=f15e466]:
+                - generic [ref=f15e467]: "JavaScript Tutorial For Beginners | JavaScript Full Course | JavaScript Tutorial Course #javascript #tutorial #fullcourse ..."
+                - tooltip "tooltip"
+              - generic [ref=f15e470]:
+                - generic [ref=f15e471]:
+                  - generic [ref=f15e474]: 39 chapters
+                  - button [ref=f15e476]
+                - button "More" [ref=f15e481]
+          - generic [ref=f15e486] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e487]:
+              - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THGS-7JbBnnWvs_MLZdBKRgB
+              - generic [ref=f15e489]: 62 videos
+            - generic [ref=f15e501]:
+              - generic [ref=f15e502]:
+                - heading [level=3] [ref=f15e503]:
+                  - link "Playwright with JavaScript☑️" [ref=f15e504]:
+                    - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THGS-7JbBnnWvs_MLZdBKRgB
+                - generic [ref=f15e506]:
+                  - group [ref=f15e507]:
+                    - link "Testers Talk" [ref=f15e510]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e513]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e514]
+                  - group [ref=f15e515]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=f15e517]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THGS-7JbBnnWvs_MLZdBKRgB
+                  - group [ref=f15e518]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=f15e520]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THGS-7JbBnnWvs_MLZdBKRgB
+                  - group [ref=f15e521]:
+                    - link "View full playlist" [ref=f15e524]:
+                      - /url: /playlist?list=PLUeDIlio4THGS-7JbBnnWvs_MLZdBKRgB
+                  - group [ref=f15e525]:
+                    - generic [ref=f15e526]: "Playwright with JavaScript Playwright by Testers Talk Playwright tutorial playwright automation playwright automation tutorial playwright vs cypress playwright vs selenium playwright with javascript playwright with java playwright with typescript playwright with python #playwright #tutorial #automationtesting #testerstalk #testautomation #testing #sdet #softwaretesting #qa #playwrighttutorial"
+              - button "More actions" [ref=f15e529]
+          - generic [ref=f15e533]:
+            - heading "Shorts" [level=2] [ref=f15e541]
+            - generic [ref=f15e543]:
+              - generic [ref=f15e546]:
+                - link [aria-hidden] [ref=f15e547] [cursor=pointer]:
+                  - /url: /shorts/IGhp8OKXwQ8
+                  - img [ref=f15e552]:
+                    - generic [aria-hidden] [ref=f15e553]: New
+                - generic [ref=f15e554] [cursor=pointer]:
+                  - generic [ref=f15e555]:
+                    - heading [level=3] [ref=f15e556]:
+                      - link "JavaScript Template Literals Explained | String Interpolation & Multiline Strings | Part 28/50" [ref=f15e557]:
+                        - /url: /shorts/IGhp8OKXwQ8
+                    - generic [aria-hidden] [ref=f15e558]: 97 views
+                  - button "More actions" [ref=f15e560]
+              - generic [ref=f15e566]:
+                - link [aria-hidden] [ref=f15e567] [cursor=pointer]:
+                  - /url: /shorts/4zr90_3S2n8
+                - generic [ref=f15e571] [cursor=pointer]:
+                  - generic [ref=f15e572]:
+                    - heading [level=3] [ref=f15e573]:
+                      - 'link "#6 Selenium Vs Playwright Tool | Playwright Tutorial #playwright #testing #e2e" [ref=f15e574]':
+                        - /url: /shorts/4zr90_3S2n8
+                    - generic [aria-hidden] [ref=f15e575]: 1K views
+                  - button "More actions" [ref=f15e577]
+              - generic [ref=f15e583]:
+                - link [aria-hidden] [ref=f15e584] [cursor=pointer]:
+                  - /url: /shorts/s-5A2fNi9BA
+                - generic [ref=f15e588] [cursor=pointer]:
+                  - generic [ref=f15e589]:
+                    - heading [level=3] [ref=f15e590]:
+                      - 'link "#11 Async & Await in Playwright #playwright #automation #testing #testerstalk" [ref=f15e591]':
+                        - /url: /shorts/s-5A2fNi9BA
+                    - generic [aria-hidden] [ref=f15e592]: 4.8K views
+                  - button "More actions" [ref=f15e594]
+              - generic [ref=f15e600]:
+                - link [aria-hidden] [ref=f15e601] [cursor=pointer]:
+                  - /url: /shorts/WjGv3HqoEkw
+                - generic [ref=f15e605] [cursor=pointer]:
+                  - generic [ref=f15e606]:
+                    - heading [level=3] [ref=f15e607]:
+                      - 'link "#10 What is Expect in Playwright? | Playwright Automation Tutorial #playwright #testing #testerstalk" [ref=f15e608]':
+                        - /url: /shorts/WjGv3HqoEkw
+                    - generic [aria-hidden] [ref=f15e609]: 1.7K views
+                  - button "More actions" [ref=f15e611]
+              - generic [ref=f15e617]:
+                - link [aria-hidden] [ref=f15e618] [cursor=pointer]:
+                  - /url: /shorts/bk89WYhBV44
+                - generic [ref=f15e622] [cursor=pointer]:
+                  - generic [ref=f15e623]:
+                    - heading [level=3] [ref=f15e624]:
+                      - 'link "#15 Best Practices for Playwright Test Automation #playwright #automation #testing #testerstalk" [ref=f15e625]':
+                        - /url: /shorts/bk89WYhBV44
+                    - generic [aria-hidden] [ref=f15e626]: 1.9K views
+                  - button "More actions" [ref=f15e628]
+          - generic [ref=f15e633] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e634]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THErS5yDSYMtdHzgbwfQdvN0
+              - generic [ref=f15e636]: 38 lessons
+            - generic [ref=f15e648]:
+              - generic [ref=f15e649]:
+                - heading [level=3] [ref=f15e650]:
+                  - link "JavaScript for Testers" [ref=f15e651]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THErS5yDSYMtdHzgbwfQdvN0
+                - generic [ref=f15e653]:
+                  - group [ref=f15e654]:
+                    - link "Testers Talk" [ref=f15e657]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e660]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e661]
+                  - group [ref=f15e662]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e664]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THErS5yDSYMtdHzgbwfQdvN0
+                  - group [ref=f15e665]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e667]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THErS5yDSYMtdHzgbwfQdvN0
+                  - group [ref=f15e668]:
+                    - link "View full playlist" [ref=f15e671]:
+                      - /url: /playlist?list=PLUeDIlio4THErS5yDSYMtdHzgbwfQdvN0
+                  - group [ref=f15e672]:
+                    - generic [ref=f15e673]: "JavaScript for Testers #javascript #tutorial #for #beginners #testerstalk #testers"
+              - button "More actions" [ref=f15e676]
+          - generic [ref=f15e681] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e682]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THHY1xsHm20ZRNvjcyFktN1K
+              - generic [ref=f15e684]: 38 lessons
+            - generic [ref=f15e696]:
+              - generic [ref=f15e697]:
+                - heading [level=3] [ref=f15e698]:
+                  - link "JavaScript Playlist" [ref=f15e699]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THHY1xsHm20ZRNvjcyFktN1K
+                - generic [ref=f15e701]:
+                  - group [ref=f15e702]:
+                    - link "Testers Talk" [ref=f15e705]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e708]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e709]
+                  - group [ref=f15e710]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e712]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THHY1xsHm20ZRNvjcyFktN1K
+                  - group [ref=f15e713]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e715]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THHY1xsHm20ZRNvjcyFktN1K
+                  - group [ref=f15e716]:
+                    - link "View full playlist" [ref=f15e719]:
+                      - /url: /playlist?list=PLUeDIlio4THHY1xsHm20ZRNvjcyFktN1K
+                  - group [ref=f15e720]:
+                    - generic [ref=f15e721]: "JavaScript Course JavaScript Full Course JavaScript by Bakkappa N 2023 JavaScript Tutorial JavaScript Tutorial Full Course JavaScript Tutorial JavaScript Beginners Course JavaScript Tutorial for Beginners JavaScript by Testers Talk #javascript #javascript_tutorial #javascriptinterview #programming #software #computer"
+              - button "More actions" [ref=f15e724]
+          - generic [ref=f15e729] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e730]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THF_DUqg_5YgnV4qAgjhEz-R&pp=0gcJCZAGa94AFGB0
+              - generic [ref=f15e732]: 38 lessons
+            - generic [ref=f15e744]:
+              - generic [ref=f15e745]:
+                - heading [level=3] [ref=f15e746]:
+                  - link "JavaScript Course" [ref=f15e747]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THF_DUqg_5YgnV4qAgjhEz-R&pp=0gcJCZAGa94AFGB0
+                - generic [ref=f15e749]:
+                  - group [ref=f15e750]:
+                    - link "Testers Talk" [ref=f15e753]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e756]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e757]
+                  - group [ref=f15e758]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e760]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THF_DUqg_5YgnV4qAgjhEz-R
+                  - group [ref=f15e761]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e763]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THF_DUqg_5YgnV4qAgjhEz-R
+                  - group [ref=f15e764]:
+                    - link "View full playlist" [ref=f15e767]:
+                      - /url: /playlist?list=PLUeDIlio4THF_DUqg_5YgnV4qAgjhEz-R
+                  - group [ref=f15e768]:
+                    - generic [ref=f15e769]: "JavaScript Course JavaScript Full Course JavaScript by Bakkappa N 2023 JavaScript Tutorial JavaScript Tutorial Full Course JavaScript Tutorial JavaScript Beginners Course JavaScript Tutorial for Beginners JavaScript by Testers Talk #javascript #javascript_tutorial #javascriptinterview #programming #software #computer"
+              - button "More actions" [ref=f15e772]
+          - generic [ref=f15e776]:
+            - heading "Shorts" [level=2] [ref=f15e784]
+            - generic [ref=f15e785]:
+              - generic [ref=f15e786]:
+                - generic [ref=f15e789]:
+                  - link [aria-hidden] [ref=f15e790] [cursor=pointer]:
+                    - /url: /shorts/45lobDtOZPA
+                  - generic [ref=f15e794] [cursor=pointer]:
+                    - generic [ref=f15e795]:
+                      - heading [level=3] [ref=f15e796]:
+                        - link "Top 25 Playwright TypeScript Interview Questions and Answers | Free for 2026" [ref=f15e797]:
+                          - /url: /shorts/45lobDtOZPA
+                      - generic [aria-hidden] [ref=f15e798]: 16K views
+                    - button "More actions" [ref=f15e800]
+                - generic [ref=f15e806]:
+                  - link [aria-hidden] [ref=f15e807] [cursor=pointer]:
+                    - /url: /shorts/m39pzmiifKw
+                    - img [ref=f15e812]:
+                      - generic [aria-hidden] [ref=f15e813]: New
+                  - generic [ref=f15e814] [cursor=pointer]:
+                    - generic [ref=f15e815]:
+                      - heading [level=3] [ref=f15e816]:
+                        - link "Is Plain JavaScript Unemployable in 2026? (TypeScript vs JavaScript)" [ref=f15e817]:
+                          - /url: /shorts/m39pzmiifKw
+                      - generic [aria-hidden] [ref=f15e818]: 163 views
+                    - button "More actions" [ref=f15e820]
+                - generic [ref=f15e826]:
+                  - link [aria-hidden] [ref=f15e827] [cursor=pointer]:
+                    - /url: /shorts/N5vQvUPi2_8
+                  - generic [ref=f15e831] [cursor=pointer]:
+                    - generic [ref=f15e832]:
+                      - heading [level=3] [ref=f15e833]:
+                        - 'link "Day 4 | JavaScript vs TypeScript for Playwright: Which Should Beginners Choose" [ref=f15e834]':
+                          - /url: /shorts/N5vQvUPi2_8
+                      - generic [aria-hidden] [ref=f15e835]: 20 views
+                    - button "More actions" [ref=f15e837]
+                - generic [ref=f15e843]:
+                  - link [aria-hidden] [ref=f15e844] [cursor=pointer]:
+                    - /url: /shorts/Ik-vhc4AgSU
+                    - img [ref=f15e849]:
+                      - generic [aria-hidden] [ref=f15e850]: New
+                  - generic [ref=f15e851] [cursor=pointer]:
+                    - generic [ref=f15e852]:
+                      - heading [level=3] [ref=f15e853]:
+                        - 'link "Think You Know JavaScript? Guess the Output! #coding #programming #shorts" [ref=f15e854]':
+                          - /url: /shorts/Ik-vhc4AgSU
+                      - generic [aria-hidden] [ref=f15e855]: 55 views
+                    - button "More actions" [ref=f15e857]
+                - generic [ref=f15e863]:
+                  - link [aria-hidden] [ref=f15e864] [cursor=pointer]:
+                    - /url: /shorts/YELnquuxC2Q
+                  - generic [ref=f15e868] [cursor=pointer]:
+                    - generic [ref=f15e869]:
+                      - heading [level=3] [ref=f15e870]:
+                        - 'link "Developer Vs QA Tester 😂 #javascript #typescript #refactoring" [ref=f15e871]':
+                          - /url: /shorts/YELnquuxC2Q
+                      - generic [aria-hidden] [ref=f15e872]: 1.4K views
+                    - button "More actions" [ref=f15e874]
+              - generic [ref=f15e878]:
+                - generic [ref=f15e881]:
+                  - link [aria-hidden] [ref=f15e882] [cursor=pointer]:
+                    - /url: /shorts/fl7tnb-u9jA
+                    - img [ref=f15e887]:
+                      - generic [aria-hidden] [ref=f15e888]: New
+                  - generic [ref=f15e889] [cursor=pointer]:
+                    - generic [ref=f15e890]:
+                      - heading [level=3] [ref=f15e891]:
+                        - 'link "EP :- 11 Test Your JavaScript Knowledge: 4 Tricky Questions || Code With Bhanu || #javascript" [ref=f15e892]':
+                          - /url: /shorts/fl7tnb-u9jA
+                      - generic [aria-hidden] [ref=f15e893]: 67 views
+                    - button "More actions" [ref=f15e895]
+                - generic [ref=f15e901]:
+                  - link [aria-hidden] [ref=f15e902] [cursor=pointer]:
+                    - /url: /shorts/JvldLsQwYN4
+                  - generic [ref=f15e906] [cursor=pointer]:
+                    - generic [ref=f15e907]:
+                      - heading [level=3] [ref=f15e908]:
+                        - 'link "1/100 JavaScript interview questions quiz #shorts #ytshorts #interview #javascript" [ref=f15e909]':
+                          - /url: /shorts/JvldLsQwYN4
+                      - generic [aria-hidden] [ref=f15e910]: 51 views
+                    - button "More actions" [ref=f15e912]
+                - generic [ref=f15e918]:
+                  - link [aria-hidden] [ref=f15e919] [cursor=pointer]:
+                    - /url: /shorts/lkj-3EqsMtA
+                  - generic [ref=f15e923] [cursor=pointer]:
+                    - generic [ref=f15e924]:
+                      - heading [level=3] [ref=f15e925]:
+                        - 'link "3/100 JAVASCRIPT interview questions #shots #tranding #viralshort #interview #javascript #frontend" [ref=f15e926]':
+                          - /url: /shorts/lkj-3EqsMtA
+                      - generic [aria-hidden] [ref=f15e927]: 34 views
+                    - button "More actions" [ref=f15e929]
+                - generic [ref=f15e935]:
+                  - link [aria-hidden] [ref=f15e936] [cursor=pointer]:
+                    - /url: /shorts/NY3owpYgHvU
+                  - generic [ref=f15e940] [cursor=pointer]:
+                    - generic [ref=f15e941]:
+                      - heading [level=3] [ref=f15e942]:
+                        - 'link "Fix Errors with Playwright Automated YAML Updates #testing #playwright #javascript" [ref=f15e943]':
+                          - /url: /shorts/NY3owpYgHvU
+                      - generic [aria-hidden] [ref=f15e944]: 972 views
+                    - button "More actions" [ref=f15e946]
+                - generic [ref=f15e952]:
+                  - link [aria-hidden] [ref=f15e953] [cursor=pointer]:
+                    - /url: /shorts/yASPFJIEvGQ
+                  - generic [ref=f15e957] [cursor=pointer]:
+                    - generic [ref=f15e958]:
+                      - heading [level=3] [ref=f15e959]:
+                        - link "You Can't Test Without HTML, JavaScript or HTTP" [ref=f15e960]:
+                          - /url: /shorts/yASPFJIEvGQ
+                      - generic [aria-hidden] [ref=f15e961]: 403 views
+                    - button "More actions" [ref=f15e963]
+            - button "Show more" [ref=f15e970] [cursor=pointer]
+          - generic [ref=f15e975] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e976]:
+              - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+              - generic [ref=f15e978]: 76 videos
+            - generic [ref=f15e990]:
+              - generic [ref=f15e991]:
+                - heading [level=3] [ref=f15e992]:
+                  - link "Learn Playwright with TypeScript✅" [ref=f15e993]:
+                    - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                - generic [ref=f15e995]:
+                  - group [ref=f15e996]:
+                    - link "Testers Talk" [ref=f15e999]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1002]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1003]
+                  - group [ref=f15e1004]:
+                    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial · 8:55:10" [ref=f15e1006]:
+                      - /url: /watch?v=788GvvcfwTY&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy&pp=0gcJCRYF0aJEHMZM
+                  - group [ref=f15e1007]:
+                    - link "#2 Advanced Playwright TypeScript Tutorial Full Course 2025 | Playwright Automation Tutorial · 2:22:14" [ref=f15e1009]:
+                      - /url: /watch?v=YfRazDhi9Fw&list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                  - group [ref=f15e1010]:
+                    - link "View full playlist" [ref=f15e1013]:
+                      - /url: /playlist?list=PLUeDIlio4THGAbHThPbRmPXqSQGPL1Gyy
+                  - group [ref=f15e1014]:
+                    - generic [ref=f15e1015]: "Learn Playwright with TypeScript, Playwright TypeScript Locators, Playwright TypeScript Page Object Model, Playwright TypeScript Setup, Playwright with TypeScript Automation Step by Step, Playwright with TypeScript Full Course 2025, Playwright with TypeScript Installation, Playwright with TypeScript POM, Playwright with TypeScript For Beginners, Playwright with TypeScript Automation, Playwright with TypeScript Framework, Playwright Tutorial TypeScript, Playwright with TypeScript PDF, Playwright with TypeScript Interview Questions & Answers, Playwright Automation with TypeScript, Playwright TypeScript Automation Framework GitHub, Playwright TypeScript Automation, Playwright Automation using TypeScript, Playwright with TypeScript Tutorial for Beginners, Playwright with TypeScript GitHub, Playwright with TypeScript Course, Playwright Automation TypeScript, Playwright TypeScript Automation Tutorial, Playwright TypeScript Tutorial #micrsoftplaywright #Playwright #TypeScript #PlaywrightTesting #PlaywrightTutorial #PlaywrightAutomation #AutomationTesting #TestAutomation #Selenium #Cypress #QA #SDET #SoftwareTesting #WebDevelopment #JavaScript #Java #Python #WebDev #TestersTalk #BakkappaN"
+              - button "More actions" [ref=f15e1018]
+          - generic [ref=f15e1023] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e1024]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THG10uEA94_zdzv-THylY_Q2
+              - generic [ref=f15e1026]: 38 lessons
+            - generic [ref=f15e1038]:
+              - generic [ref=f15e1039]:
+                - heading [level=3] [ref=f15e1040]:
+                  - link "JavaScript by Bakkappa N" [ref=f15e1041]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THG10uEA94_zdzv-THylY_Q2
+                - generic [ref=f15e1043]:
+                  - group [ref=f15e1044]:
+                    - link "Testers Talk" [ref=f15e1047]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1050]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1051]
+                  - group [ref=f15e1052]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e1054]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THG10uEA94_zdzv-THylY_Q2
+                  - group [ref=f15e1055]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e1057]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THG10uEA94_zdzv-THylY_Q2
+                  - group [ref=f15e1058]:
+                    - link "View full playlist" [ref=f15e1061]:
+                      - /url: /playlist?list=PLUeDIlio4THG10uEA94_zdzv-THylY_Q2
+                  - group [ref=f15e1062]:
+                    - generic [ref=f15e1063]: "JavaScript by Bakkappa N 2023 JavaScript Tutorial JavaScript Tutorial Full Course JavaScript Tutorial JavaScript Beginners Course JavaScript Tutorial for Beginners JavaScript by Testers Talk #javascript #javascript_tutorial #javascriptinterview #programming #software #computer"
+              - button "More actions" [ref=f15e1066]
+          - generic [ref=f15e1071] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e1072]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THGT97_ZpQFLXXPDgSJm9qso
+              - generic [ref=f15e1074]: 38 lessons
+            - generic [ref=f15e1086]:
+              - generic [ref=f15e1087]:
+                - heading [level=3] [ref=f15e1088]:
+                  - link "JavaScript Tutorial Full Course" [ref=f15e1089]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THGT97_ZpQFLXXPDgSJm9qso
+                - generic [ref=f15e1091]:
+                  - group [ref=f15e1092]:
+                    - link "Testers Talk" [ref=f15e1095]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1098]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1099]
+                  - group [ref=f15e1100]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e1102]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THGT97_ZpQFLXXPDgSJm9qso
+                  - group [ref=f15e1103]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e1105]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THGT97_ZpQFLXXPDgSJm9qso
+                  - group [ref=f15e1106]:
+                    - link "View full playlist" [ref=f15e1109]:
+                      - /url: /playlist?list=PLUeDIlio4THGT97_ZpQFLXXPDgSJm9qso
+                  - group [ref=f15e1110]:
+                    - generic [ref=f15e1111]: "JavaScript Tutorial Full Course JavaScript Tutorial JavaScript Beginners Course JavaScript Tutorial for Beginners JavaScript by Testers Talk #javascript #javascript_tutorial #javascriptinterview #programming #software #computer"
+              - button "More actions" [ref=f15e1114]
+          - generic [ref=f15e1119] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e1120]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THEq1nxaj3N-jidiCaFSKWCW&pp=0gcJCX0DOCosWNin
+              - generic [ref=f15e1122]: 38 lessons
+            - generic [ref=f15e1134]:
+              - generic [ref=f15e1135]:
+                - heading [level=3] [ref=f15e1136]:
+                  - link "JavaScript Tutorial" [ref=f15e1137]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THEq1nxaj3N-jidiCaFSKWCW&pp=0gcJCX0DOCosWNin
+                - generic [ref=f15e1139]:
+                  - group [ref=f15e1140]:
+                    - link "Testers Talk" [ref=f15e1143]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1146]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1147]
+                  - group [ref=f15e1148]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e1150]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THEq1nxaj3N-jidiCaFSKWCW
+                  - group [ref=f15e1151]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e1153]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THEq1nxaj3N-jidiCaFSKWCW
+                  - group [ref=f15e1154]:
+                    - link "View full playlist" [ref=f15e1157]:
+                      - /url: /playlist?list=PLUeDIlio4THEq1nxaj3N-jidiCaFSKWCW
+                  - group [ref=f15e1158]:
+                    - generic [ref=f15e1159]: "JavaScript Tutorial JavaScript Beginners Course JavaScript Tutorial for Beginners JavaScript by Testers Talk #javascript #javascript_tutorial #javascriptinterview #programming #software #computer"
+              - button "More actions" [ref=f15e1162]
+          - generic [ref=f15e1167] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e1168]:
+              - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THEwjke5jANaG7DFBFRXEux_
+              - generic [ref=f15e1170]: 38 lessons
+            - generic [ref=f15e1182]:
+              - generic [ref=f15e1183]:
+                - heading [level=3] [ref=f15e1184]:
+                  - link "JavaScript Tutorial For Beginners - Test Automation" [ref=f15e1185]:
+                    - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THEwjke5jANaG7DFBFRXEux_
+                - generic [ref=f15e1187]:
+                  - group [ref=f15e1188]:
+                    - link "Testers Talk" [ref=f15e1191]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1194]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1195]
+                  - group [ref=f15e1196]:
+                    - link "JavaScript Tutorial Full Course | JavaScript Tutorial For Beginners · 4:30:59" [ref=f15e1198]:
+                      - /url: /watch?v=ACUMZ3OkExQ&list=PLUeDIlio4THEwjke5jANaG7DFBFRXEux_
+                  - group [ref=f15e1199]:
+                    - link "JavaScript Tutorial For Beginners Chapter01 · 1:04:29" [ref=f15e1201]:
+                      - /url: /watch?v=X46I88W6uIE&list=PLUeDIlio4THEwjke5jANaG7DFBFRXEux_
+                  - group [ref=f15e1202]:
+                    - link "View full playlist" [ref=f15e1205]:
+                      - /url: /playlist?list=PLUeDIlio4THEwjke5jANaG7DFBFRXEux_
+                  - group [ref=f15e1206]:
+                    - generic [ref=f15e1207]: "JavaScript Tutorial For Beginners - Test Automation JavaScript by Testers JavaScript for Testers #javascript #tutorial #for #beginners #testerstalk #testers"
+              - button "More actions" [ref=f15e1210]
+          - generic [ref=f15e1215] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e1216]:
+              - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+              - generic [ref=f15e1218]: 24 videos
+            - generic [ref=f15e1230]:
+              - generic [ref=f15e1231]:
+                - heading [level=3] [ref=f15e1232]:
+                  - link "Playwright API Testing by Testers Talk☑️" [ref=f15e1233]:
+                    - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                - generic [ref=f15e1235]:
+                  - group [ref=f15e1236]:
+                    - link "Testers Talk" [ref=f15e1239]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1242]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1243]
+                  - group [ref=f15e1244]:
+                    - link "#2 Playwright API Testing Tutorial Crash Course 2024 · 1:59:55" [ref=f15e1246]:
+                      - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                  - group [ref=f15e1247]:
+                    - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial · 6:55:08" [ref=f15e1249]:
+                      - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                  - group [ref=f15e1250]:
+                    - link "View full playlist" [ref=f15e1253]:
+                      - /url: /playlist?list=PLUeDIlio4THF3rnYZ63qkbHwMTXiG67vz
+                  - group [ref=f15e1254]:
+                    - generic [ref=f15e1255]: "Playwright API Testing by Testers Talk Playwright API Testing #playwright #playwrightautomation #playwrighttutorial"
+              - button "More actions" [ref=f15e1258]
+          - generic [ref=f15e1263] [cursor=pointer]:
+            - link [aria-hidden] [ref=f15e1264]:
+              - /url: /watch?v=oJV5whmzfZI&list=PLUeDIlio4THHoJafIFHhaZZkoy4x2jsPM
+              - generic [ref=f15e1266]: 41 lessons
+            - generic [ref=f15e1278]:
+              - generic [ref=f15e1279]:
+                - heading [level=3] [ref=f15e1280]:
+                  - link "Cypress - JavaScript End to End Testing(2023 Series)" [ref=f15e1281]:
+                    - /url: /watch?v=oJV5whmzfZI&list=PLUeDIlio4THHoJafIFHhaZZkoy4x2jsPM
+                - generic [ref=f15e1283]:
+                  - group [ref=f15e1284]:
+                    - link "Testers Talk" [ref=f15e1287]:
+                      - /url: /@testerstalk
+                    - link "Playlist" [ref=f15e1290]:
+                      - /url: /@testerstalk
+                  - group [ref=f15e1291]
+                  - group [ref=f15e1292]:
+                    - link "Cypress Tutorial Full Course | Cypress Automation | Learn Cypress in 5 Hrs · 5:04:18" [ref=f15e1294]:
+                      - /url: /watch?v=oJV5whmzfZI&list=PLUeDIlio4THHoJafIFHhaZZkoy4x2jsPM
+                  - group [ref=f15e1295]:
+                    - link "Cypress GitHub Repository E2E Testing · 0:43" [ref=f15e1297]:
+                      - /url: /watch?v=Eilrdx99t60&list=PLUeDIlio4THHoJafIFHhaZZkoy4x2jsPM&pp=0gcJCRYF0aJEHMZM
+                  - group [ref=f15e1298]:
+                    - link "View full playlist" [ref=f15e1301]:
+                      - /url: /playlist?list=PLUeDIlio4THHoJafIFHhaZZkoy4x2jsPM
+                  - group [ref=f15e1302]:
+                    - generic [ref=f15e1303]: "Cypress - JavaScript End to End Testing(2023 Series) Cypress Automation Testing Cypress Tutorial Full Course Cypress Tutorial English Cypress Tutorial Advanced Cypress Tutorial Playlist Cypress Tutorial Beginner Cypress Testing Tutorial Cypress Automation Cypress Tutorial #cypress #cypresspark #cypressfullcourse #testerstalk #cypressautomation #cypresstesting"
+              - button "More actions" [ref=f15e1306]
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import testData from '../../test-data/qa/testdata.json'
+  3  | 
+  4  | type TestData = {
+  5  |     TestDataSet1:{
+  6  |         Skill1 : String,
+  7  |         Skill2 : String
+  8  |     },
+  9  |     TestDataSet2:{
+  10 |         Skill1 : String,
+  11 |         Skill2 : String
+  12 |     },
+  13 | 
+  14 | }
+  15 | 
+  16 | const typedTestData = testData as TestData;
+  17 | 
+  18 | for (const dataSetName in typedTestData) {
+  19 |     
+  20 |     const skill = typedTestData[dataSetName as keyof TestData];
+  21 | 
+  22 | 
+  23 |     test(`Data Driven Testing Using JSON file in playwright : ${skill.Skill1}`, async ({ page }) => {
+  24 |   await page.goto(`${process.env.YOUTUBE_URL}`);
+  25 |   await page.getByRole('combobox', { name: 'Search' }).click();
+  26 |   await page.getByRole('combobox', { name: 'Search' }).fill(skill.Skill1);
+  27 |   await page.getByRole('combobox', { name: 'Search' }).press('Enter');
+> 28 |   await page.getByRole('link', { name: skill.Skill1 }).click();
+     |                                                        ^ Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'JavaScript by Testers Talk' }) resolved to 2 elements:
+  29 |   await expect(page.getByRole('link', { name: skill.Skill1 })).toBeVisible();
+  30 | });
+  31 |     
+  32 | }
+  33 | 
+  34 | 
+```

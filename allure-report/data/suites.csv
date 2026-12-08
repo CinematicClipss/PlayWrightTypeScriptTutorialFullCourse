@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","22751","Test 4","Google Chrome","2026-11-21","failed","2026-11-21","Regressiontesting","Chapter04\04_TestReports_Test.spec.ts","",""
+"","42800","Test 3","Google Chrome","2026-11-21","passed","2026-11-21","Regressiontesting","Chapter04\04_TestReports_Test.spec.ts","",""
+"","24426","Test 2","Google Chrome","2026-11-21","passed","2026-11-21","Regressiontesting","Chapter04\04_TestReports_Test.spec.ts","",""
+"","43690","Test 1","Google Chrome","2026-11-21","passed","2026-11-21","Smoketesting","Chapter04\04_TestReports_Test.spec.ts","",""

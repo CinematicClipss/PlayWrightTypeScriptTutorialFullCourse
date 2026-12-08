@@ -1,0 +1,815 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Chapter04\04_TestReports_Test.spec.ts >> Regressiontesting >> Test 4
+- Location: tests\Chapter04\04_TestReports_Test.spec.ts:36:9
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('link', { name: 'Playwright bby Testers Talk ✅' })
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('link', { name: 'Playwright bby Testers Talk ✅' }) with timeout 10000ms
+  - waiting for getByRole('link', { name: 'Playwright bby Testers Talk ✅' })
+
+```
+
+```yaml
+- banner:
+  - button "Guide"
+  - link "YouTube Home":
+    - /url: /
+  - text: IN
+  - button "Skip navigation"
+  - search:
+    - combobox "Search": playwright by testers talk
+    - button "Clear search query"
+    - button "Search"
+  - button "Search with your voice"
+  - tooltip "tooltip"
+  - button "Settings"
+  - link "Sign in":
+    - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3D%252Fwatch%253Fv%253D2poXBtifpzA%2526list%253DPLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&hl=en&ec=65620
+- main:
+  - complementary:
+    - text: Be10X AI Tools Workshop be10x.com
+    - link "Visit site This link opens in new tab": Visit site
+    - text: Sponsored
+    - button "My Ad Center":
+      - img
+    - link "be10x.com This link opens in new tab": be10x.com
+    - slider "Seek slider" [disabled]
+    - button "Pause (k)":
+      - img
+    - button "Previous (SHIFT+p)":
+      - img
+    - button "Next (SHIFT+n)":
+      - img
+    - button "Mute (m)":
+      - img
+    - slider "Volume"
+    - button "0 Minutes 2 Seconds of 1 Minutes 2 Seconds": 0:02 / 1:02
+    - button "Subtitles/closed captions unavailable" [pressed]:
+      - img
+    - button "Settings":
+      - img
+    - button "Theater mode (t)":
+      - img
+    - button "Full screen (f)":
+      - img
+  - heading "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial" [level=1]
+  - link "Testers Talk":
+    - /url: /@testerstalk
+    - img "Testers Talk"
+  - link "Testers Talk":
+    - /url: /@testerstalk
+  - text: 31.7K subscribers
+  - button "Subscribe to Testers Talk.": Subscribe
+  - button "like this video along with 1,567 other people": 1.5K
+  - button "Dislike this video"
+  - button "Share"
+  - button
+  - tooltip "tooltip"
+  - button "Save to playlist"
+  - button "More actions"
+  - text: 207K views 2y ago
+  - link "#playwright":
+    - /url: /hashtag/playwright
+  - link "#testing":
+    - /url: /hashtag/testing
+  - link "#PlaywrightTutorial":
+    - /url: /hashtag/playwrighttutorial
+  - tooltip "tooltip"
+  - text: Playwright enables reliable end-to-end testing for modern web apps. Playwright is an open-source automation library for b …
+  - button "more"
+  - button "Live chat replay":
+    - heading "Live chat replay" [level=2]
+    - text: See what others said about this video while it was live.
+    - button "Open panel"
+  - img "be10X"
+  - text: Be10X AI Tools Workshop Sponsored · be10x.com
+  - button "My Ad Center"
+  - button
+  - text: Grow With Us Partnership Register Now AI Tools Workshop AI Tools Of The Day
+  - link "Visit site":
+    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CNzGR1mABa6zmDpP6v_gPt8jJ8AKj6KWHiwHv2MvEqBawkB8QASAAYOXS5oO8DoIBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHNqO_UKakCkyzyThUsRz6oAwSqBKoDT9DXk6l_ci0-9vx9kC0In16Bl2A_-IYK-gvfqP2RQMjvZgJ8uvLhTSaHHdrDtBa9Yjt5a6rUyLAOxk72SYUnmRkFDFX2MhGuS7ZAEP7CZmKbbxw6GBOKTCxh0-NzEhUaO0c9R-kNDydngenk_kSm8bh-2LSQbW1x35FZ4lGdzB_yqhY5UXWhhtxFQhidUT3JTi1Z_B5luQvPbxfv82NxuxYms98UdnUKtbd6sXJtLHn9KYbTELSjN4kRHn93vZ4A9TM9gs4WJ5NMEnOnvNenTYTDieul-rAKSidO5pXCaxIXXEe7_Cgnpjxg-pprMztgVxgA-jZKQZRN-3KJ5qHjyGWmxwiNKN_PH4QzDVoDATnFgqX9eyaQa1_LgfVhxL_5hefRoIwTibmRkbaKMrLmnWPq3hqvWo5va-04ZHRq58eKTDLjk0E0p6XzwwqFP8YpiggbbbXMspa176ComOPrFu1z4q_s19hOexeMh9ySxHvzNpzt_JghshBdCITxZ14FpeZ-55U7pt7CKTX9OQIcr75KaSrTdG-RiqrT4v_nz0YboJTLoZfijZ61iAWTvM_hWKAGVIAHzeC_tASQBwSoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH_K-xAqgHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLaFJrSDF1OVAtc2-oCAHSCC4IgEEQARheMgKCAjoPgEKAwICAgICAgAKqgIAYSNmg0jVQFFiAlvS-3JiYA2AB8ggfY2EteXQtaG9zdC1wdWItOTYwOTU5Mzg3MTUwMzAyNZoJKGh0dHBzOi8vYmUxMHguY29tL2FpLXRvb2xzLXdvcmtzaG9wLWdhNi-xCSt87WZkYPsMyAkDyAkYyAmPAcgJkAGYCwGhC2BUYZAVgpZJugtECAEQARgWIAEoATAQQAFIAWAAaABwAogBAJgBAaIBEgoAGAAgAFgBYABwAagCAdgCAtgBAYACAYgCBroDB3Zpc2lucmLQCxKiDAgqBgoE8N-xAtIMAhAB2gwmCgsQ4PvkwNjhv_jxARICAQMaDRiTvM_hWCCH49GM6QVAAUoCEB-aDQESqg0CSU7IDQHSDbEBaHR0cHM6Ly9iZTEweC5jb20vYWktdG9vbHMtd29ya3Nob3AtZ2E2Lz91dG1fc291cmNlPWdhNiZ1dG1fbWVkaXVtPVBtYXhfU3BvcnRzZ29sZjImdXRtX2NhbXBhaWduPTIzODI2OTc0NjI3JnV0bV90ZXJtPSZ1dG1faWQ9MjM4MjY5NzQ2MjcmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTIzODI3MDQ1OTA3sA6NrPH_GLgT____________AYgUArAUAcAVyYCAQNAVAdgVAZAWAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqReQgibtB6zgVboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=EAIaIQobChMIrKn0vtyYmAMVE_0PCR03ZBIuEAEYASAAEgLrqfD_BwE&num=1&cid=CAASwgHkaK9zq5elmWBYs9lLv-L9ynoTSkch2YV3Cy-5JBuvfakphet_rcXL2DXN4suBw8ME6T-capRY1d535ROYK524fWKpnqDtenBkyfX4ZEg19-MRpsGuZCg7-ghfJ6YgGCm6Af6CkzbNo-EmaQgHjoMrFlc7T_nIdXbwQi4WYrdwWdg7SYpLLDY0nLqJil_7A2EpHACO6yCAGspOgTOwZPwTDM74VTWLFzcEypp30Hqp27qfoo1cPSU8uzAqTTULvODH4Q&ad_cpn=%5BAD_CPN%5D&sig=AOD64_0p6JJpkEIoV0JjhpaA9U03yJP7Og&label=video_click_to_advertiser_site&ctype=110&ms=%5BCLICK_MS%5D&adclksrc=%5BCLICK_SOURCE%5D
+  - heading "Playwright by Testers Talk ✅" [level=3]:
+    - link "Playwright by Testers Talk ✅":
+      - /url: /playlist?list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM
+  - link "Testers Talk":
+    - /url: /@testerstalk
+  - text: "-1 / 82"
+  - button "Collapse"
+  - button "Loop playlist"
+  - tooltip "tooltip"
+  - button "Shuffle playlist"
+  - tooltip "tooltip"
+  - button "Action menu"
+  - link "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial 6 hours, 55 minutes Testers Talk":
+    - /url: /watch?v=2poXBtifpzA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=1&pp=iAQB
+    - heading "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial 6 hours, 55 minutes" [level=4]: "#1 Playwright Tutorial Full Course 2026 | Playwright Testing Tutorial"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "2 #2 Playwright API Testing Tutorial Crash Course 2024 1 hour, 59 minutes Testers Talk"':
+    - /url: /watch?v=lM-lqPun9P8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=2&pp=iAQB
+    - text: "2"
+    - heading "#2 Playwright API Testing Tutorial Crash Course 2024 1 hour, 59 minutes" [level=4]: "#2 Playwright API Testing Tutorial Crash Course 2024"
+    - text: Testers Talk
+  - button "Action menu"
+  - link "3 Testing Microsoft D365 CRM App. with Playwright 13 minutes, 48 seconds Testers Talk":
+    - /url: /watch?v=WwovRRp0f4o&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=3&pp=iAQB
+    - text: "3"
+    - heading "Testing Microsoft D365 CRM App. with Playwright 13 minutes, 48 seconds" [level=4]: Testing Microsoft D365 CRM App. with Playwright
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "4 #3 Playwright with Azure DevOps Pipeline Tutorial Complete Guide 52 minutes Testers Talk"':
+    - /url: /watch?v=Exx2M5Pz06g&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=4&pp=iAQB
+    - text: "4"
+    - heading "#3 Playwright with Azure DevOps Pipeline Tutorial Complete Guide 52 minutes" [level=4]: "#3 Playwright with Azure DevOps Pipeline Tutorial Complete Guide"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "5 Playwright #1 Chapter01 Introduction 2 minutes, 40 seconds Testers Talk"':
+    - /url: /watch?v=4G4BPFdqIEQ&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=5&pp=iAQB
+    - text: "5"
+    - 'heading "Playwright #1 Chapter01 Introduction 2 minutes, 40 seconds" [level=4]': "Playwright #1 Chapter01 Introduction"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "6 Playwright #2 What is Playwright? Advantages & Limitations 6 minutes, 17 seconds Testers Talk"':
+    - /url: /watch?v=dMiDYASMlX8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=6&pp=iAQB
+    - text: "6"
+    - 'heading "Playwright #2 What is Playwright? Advantages & Limitations 6 minutes, 17 seconds" [level=4]': "Playwright #2 What is Playwright? Advantages & Limitations"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "7 Playwright #3 Playwright Architecture in Detail 5 minutes, 49 seconds Testers Talk"':
+    - /url: /watch?v=f4y1pJdkdNA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=7&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "7"
+    - 'heading "Playwright #3 Playwright Architecture in Detail 5 minutes, 49 seconds" [level=4]': "Playwright #3 Playwright Architecture in Detail"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "8 Playwright #4 Playwright Vs Cypress Automation Tools 3 minutes, 11 seconds Testers Talk"':
+    - /url: /watch?v=nRzk4Zj_Bps&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=8&pp=iAQB
+    - text: "8"
+    - 'heading "Playwright #4 Playwright Vs Cypress Automation Tools 3 minutes, 11 seconds" [level=4]': "Playwright #4 Playwright Vs Cypress Automation Tools"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "9 Playwright #5 Playwright Vs Selenium WebDriver 5 minutes, 13 seconds Testers Talk"':
+    - /url: /watch?v=p1CIYTyKOlc&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=9&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "9"
+    - 'heading "Playwright #5 Playwright Vs Selenium WebDriver 5 minutes, 13 seconds" [level=4]': "Playwright #5 Playwright Vs Selenium WebDriver"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "10 Playwright #6 Software Requirement 51 seconds Testers Talk"':
+    - /url: /watch?v=Ohn9V-cr5Rw&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=10&pp=iAQB
+    - text: "10"
+    - 'heading "Playwright #6 Software Requirement 51 seconds" [level=4]': "Playwright #6 Software Requirement"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "11 Playwright #7 Install NodeJS & Visual Studio Code 4 minutes, 41 seconds Testers Talk"':
+    - /url: /watch?v=nGL_aRZxpOo&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=11&pp=iAQB
+    - text: "11"
+    - 'heading "Playwright #7 Install NodeJS & Visual Studio Code 4 minutes, 41 seconds" [level=4]': "Playwright #7 Install NodeJS & Visual Studio Code"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "12 Playwright #8 Install Playwright Using Visual Studio Code 4 minutes, 3 seconds Testers Talk"':
+    - /url: /watch?v=RgS63OwJiPE&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=12&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "12"
+    - 'heading "Playwright #8 Install Playwright Using Visual Studio Code 4 minutes, 3 seconds" [level=4]': "Playwright #8 Install Playwright Using Visual Studio Code"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "13 Playwright #9 Playwright Folder Structure 3 minutes, 41 seconds Testers Talk"':
+    - /url: /watch?v=wC_JVXy6EK0&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=13&pp=iAQB
+    - text: "13"
+    - 'heading "Playwright #9 Playwright Folder Structure 3 minutes, 41 seconds" [level=4]': "Playwright #9 Playwright Folder Structure"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "14 Playwright #10 Run Playwright Test & Test Explorer 7 minutes, 37 seconds Testers Talk"':
+    - /url: /watch?v=w9T50WOaHe8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=14&pp=iAQB
+    - text: "14"
+    - 'heading "Playwright #10 Run Playwright Test & Test Explorer 7 minutes, 37 seconds" [level=4]': "Playwright #10 Run Playwright Test & Test Explorer"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "15 Playwright #11 Run Test on Google Chrome & Microsoft Edge Browser 5 minutes, 14 seconds Testers Talk"':
+    - /url: /watch?v=aI0KqyTGogI&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=15&pp=iAQB
+    - text: "15"
+    - 'heading "Playwright #11 Run Test on Google Chrome & Microsoft Edge Browser 5 minutes, 14 seconds" [level=4]': "Playwright #11 Run Test on Google Chrome & Microsoft Edge Browser"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "16 Playwright #12 Record First Playwright Test & Playwright HTML Test Report 9 minutes, 43 seconds Testers Talk"':
+    - /url: /watch?v=QqkNNyN0Sqk&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=16&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "16"
+    - 'heading "Playwright #12 Record First Playwright Test & Playwright HTML Test Report 9 minutes, 43 seconds" [level=4]': "Playwright #12 Record First Playwright Test & Playwright HTML Test Report"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "17 Playwright #13 Record at Cursor in Playwright Test Automation 8 minutes, 3 seconds Testers Talk"':
+    - /url: /watch?v=o5AitDULEWk&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=17&pp=iAQB
+    - text: "17"
+    - 'heading "Playwright #13 Record at Cursor in Playwright Test Automation 8 minutes, 3 seconds" [level=4]': "Playwright #13 Record at Cursor in Playwright Test Automation"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "18 Playwright #14 Commonly Used Terminologies in Playwright Automation 3 minutes, 4 seconds Testers Talk"':
+    - /url: /watch?v=Z6qsZsz73fU&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=18&pp=iAQB
+    - text: "18"
+    - 'heading "Playwright #14 Commonly Used Terminologies in Playwright Automation 3 minutes, 4 seconds" [level=4]': "Playwright #14 Commonly Used Terminologies in Playwright Automation"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "19 Playwright #15 Write First Playwright Test & Pick Locator 14 minutes, 41 seconds Testers Talk"':
+    - /url: /watch?v=khtHycQJ5Ug&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=19&pp=iAQB
+    - text: "19"
+    - 'heading "Playwright #15 Write First Playwright Test & Pick Locator 14 minutes, 41 seconds" [level=4]': "Playwright #15 Write First Playwright Test & Pick Locator"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "20 Playwright #16 Install Playwright Automation Tool Using CMD 3 minutes, 52 seconds Testers Talk"':
+    - /url: /watch?v=cu6DHrLI_1c&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=20&pp=iAQB
+    - text: "20"
+    - 'heading "Playwright #16 Install Playwright Automation Tool Using CMD 3 minutes, 52 seconds" [level=4]': "Playwright #16 Install Playwright Automation Tool Using CMD"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "21 Playwright #17 Run Playwright Test in Headless & Test Report 6 minutes, 4 seconds Testers Talk"':
+    - /url: /watch?v=plUOGycfsGs&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=21&pp=iAQB
+    - text: "21"
+    - 'heading "Playwright #17 Run Playwright Test in Headless & Test Report 6 minutes, 4 seconds" [level=4]': "Playwright #17 Run Playwright Test in Headless & Test Report"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "22 Playwright #18 Run Playwright Test in Headed Mode 5 minutes, 16 seconds Testers Talk"':
+    - /url: /watch?v=4NgnFqdEn_I&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=22&pp=iAQB
+    - text: "22"
+    - 'heading "Playwright #18 Run Playwright Test in Headed Mode 5 minutes, 16 seconds" [level=4]': "Playwright #18 Run Playwright Test in Headed Mode"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "23 Playwright #19 Run Playwright Specific Spec File 5 minutes, 45 seconds Testers Talk"':
+    - /url: /watch?v=3YK035c80b0&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=23&pp=iAQB
+    - text: "23"
+    - 'heading "Playwright #19 Run Playwright Specific Spec File 5 minutes, 45 seconds" [level=4]': "Playwright #19 Run Playwright Specific Spec File"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "24 Playwright #20 Run Playwright Test on Different Browsers | Chromium | WebKit 3 minutes, 42 seconds Testers Talk"':
+    - /url: /watch?v=ZvmPChmuTEc&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=24&pp=iAQB
+    - text: "24"
+    - 'heading "Playwright #20 Run Playwright Test on Different Browsers | Chromium | WebKit 3 minutes, 42 seconds" [level=4]': "Playwright #20 Run Playwright Test on Different Browsers | Chromium | WebKit"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "25 Playwright #21 Record Playwright Test Using Codegen 10 minutes, 14 seconds Testers Talk"':
+    - /url: /watch?v=8LhEGsirbNM&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=25&pp=iAQB
+    - text: "25"
+    - 'heading "Playwright #21 Record Playwright Test Using Codegen 10 minutes, 14 seconds" [level=4]': "Playwright #21 Record Playwright Test Using Codegen"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "26 Playwright #22 Chapter02 Introduction 1 minute, 42 seconds Testers Talk"':
+    - /url: /watch?v=hDku64NFeE4&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=26&pp=iAQB
+    - text: "26"
+    - 'heading "Playwright #22 Chapter02 Introduction 1 minute, 42 seconds" [level=4]': "Playwright #22 Chapter02 Introduction"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "27 Playwright #23 Complete Playwright Locators Tutorial 30 minutes Testers Talk"':
+    - /url: /watch?v=05joHjdCJ2I&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=27&pp=iAQB
+    - text: "27"
+    - 'heading "Playwright #23 Complete Playwright Locators Tutorial 30 minutes" [level=4]': "Playwright #23 Complete Playwright Locators Tutorial"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "28 Playwright #24 Take Screenshot in Playwright 8 minutes, 52 seconds Testers Talk"':
+    - /url: /watch?v=XmIkVR_tkUI&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=28&pp=iAQB
+    - text: "28"
+    - 'heading "Playwright #24 Take Screenshot in Playwright 8 minutes, 52 seconds" [level=4]': "Playwright #24 Take Screenshot in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "29 Playwright #25 Add Screenshot into Playwright Report When Test is Failed 3 minutes, 57 seconds Testers Talk"':
+    - /url: /watch?v=u3umvYYjkuM&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=29&pp=iAQB
+    - text: "29"
+    - 'heading "Playwright #25 Add Screenshot into Playwright Report When Test is Failed 3 minutes, 57 seconds" [level=4]': "Playwright #25 Add Screenshot into Playwright Report When Test is Failed"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "30 Playwright #26 Hooks in Playwright | beforeEach beforeAll afterEach afterAll 11 minutes, 8 seconds Testers Talk"':
+    - /url: /watch?v=pKXvi-Ssl8k&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=30&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "30"
+    - 'heading "Playwright #26 Hooks in Playwright | beforeEach beforeAll afterEach afterAll 11 minutes, 8 seconds" [level=4]': "Playwright #26 Hooks in Playwright | beforeEach beforeAll afterEach afterAll"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "31 Playwright #27 Select Dropdown List & Verify Dropdown Value 9 minutes, 6 seconds Testers Talk"':
+    - /url: /watch?v=eYwVRPJAveg&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=31&pp=iAQB
+    - text: "31"
+    - 'heading "Playwright #27 Select Dropdown List & Verify Dropdown Value 9 minutes, 6 seconds" [level=4]': "Playwright #27 Select Dropdown List & Verify Dropdown Value"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "32 Playwright #28 Handle Iframes & Drag and Drop in Playwright 7 minutes, 44 seconds Testers Talk"':
+    - /url: /watch?v=HSZIn1jfU08&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=32&pp=iAQB
+    - text: "32"
+    - 'heading "Playwright #28 Handle Iframes & Drag and Drop in Playwright 7 minutes, 44 seconds" [level=4]': "Playwright #28 Handle Iframes & Drag and Drop in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "33 Playwright #29 Mouse Actions & Mouse Hover in Playwright 11 minutes, 12 seconds Testers Talk"':
+    - /url: /watch?v=RszZ4dxOFoc&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=33&pp=iAQB
+    - text: "33"
+    - 'heading "Playwright #29 Mouse Actions & Mouse Hover in Playwright 11 minutes, 12 seconds" [level=4]': "Playwright #29 Mouse Actions & Mouse Hover in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "34 Playwright #30 Keyboard Actions in Playwright | Press TAB ENTER DELETE CONTROL+A etc 11 minutes, 59 seconds Testers Talk"':
+    - /url: /watch?v=rwyk78OwZDs&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=34&pp=iAQB
+    - text: "34"
+    - 'heading "Playwright #30 Keyboard Actions in Playwright | Press TAB ENTER DELETE CONTROL+A etc 11 minutes, 59 seconds" [level=4]': "Playwright #30 Keyboard Actions in Playwright | Press TAB ENTER DELETE CONTROL+A etc"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "35 Playwright #31 Date Picker in Playwright Automation | Select Date 18 minutes Testers Talk"':
+    - /url: /watch?v=CgXC7mFpv-0&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=35&pp=iAQB
+    - text: "35"
+    - 'heading "Playwright #31 Date Picker in Playwright Automation | Select Date 18 minutes" [level=4]': "Playwright #31 Date Picker in Playwright Automation | Select Date"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "36 Playwright #32 Assertions in Playwright 19 minutes Testers Talk"':
+    - /url: /watch?v=VYCvMGHVHoM&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=36&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "36"
+    - 'heading "Playwright #32 Assertions in Playwright 19 minutes" [level=4]': "Playwright #32 Assertions in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "37 Playwright #33 Soft Assertion in Playwright Test Automation 3 minutes, 52 seconds Testers Talk"':
+    - /url: /watch?v=Sgb_m9IQ2nw&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=37&pp=iAQB
+    - text: "37"
+    - 'heading "Playwright #33 Soft Assertion in Playwright Test Automation 3 minutes, 52 seconds" [level=4]': "Playwright #33 Soft Assertion in Playwright Test Automation"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "38 Playwright #34 Watch Mode in Playwright & Playwright Test Runner 4 minutes, 14 seconds Testers Talk"':
+    - /url: /watch?v=qJYk5uCTQAI&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=38&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "38"
+    - 'heading "Playwright #34 Watch Mode in Playwright & Playwright Test Runner 4 minutes, 14 seconds" [level=4]': "Playwright #34 Watch Mode in Playwright & Playwright Test Runner"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "39 Playwright #35 Trace Viewer | Logs Console Network Source Errors & Attachments 7 minutes, 39 seconds Testers Talk"':
+    - /url: /watch?v=rvXzSuy3JGk&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=39&pp=iAQB
+    - text: "39"
+    - 'heading "Playwright #35 Trace Viewer | Logs Console Network Source Errors & Attachments 7 minutes, 39 seconds" [level=4]': "Playwright #35 Trace Viewer | Logs Console Network Source Errors & Attachments"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "40 Playwright #36 Chapter03 Introduction 1 minute, 29 seconds Testers Talk"':
+    - /url: /watch?v=7dXlekZTCQQ&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=40&pp=iAQB
+    - text: "40"
+    - 'heading "Playwright #36 Chapter03 Introduction 1 minute, 29 seconds" [level=4]': "Playwright #36 Chapter03 Introduction"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "41 Playwright #37 Skip Test & Run ONLY Selected Tests 5 minutes, 22 seconds Testers Talk"':
+    - /url: /watch?v=vtxHBcZnDAA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=41&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "41"
+    - 'heading "Playwright #37 Skip Test & Run ONLY Selected Tests 5 minutes, 22 seconds" [level=4]': "Playwright #37 Skip Test & Run ONLY Selected Tests"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "42 Playwright #38 Grouping Tests in Playright 5 minutes, 8 seconds Testers Talk"':
+    - /url: /watch?v=VRLzfS1NLLk&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=42&pp=iAQB
+    - text: "42"
+    - 'heading "Playwright #38 Grouping Tests in Playright 5 minutes, 8 seconds" [level=4]': "Playwright #38 Grouping Tests in Playright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "43 Playwright #39 Tag Test in Playwright 5 minutes, 43 seconds Testers Talk"':
+    - /url: /watch?v=bRaRQR9PPp4&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=43&pp=iAQB
+    - text: "43"
+    - 'heading "Playwright #39 Tag Test in Playwright 5 minutes, 43 seconds" [level=4]': "Playwright #39 Tag Test in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "44 Playwright #40 Repeat Test in Playwright 3 minutes, 19 seconds Testers Talk"':
+    - /url: /watch?v=RgUzDgnTfCA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=44&pp=iAQB
+    - text: "44"
+    - 'heading "Playwright #40 Repeat Test in Playwright 3 minutes, 19 seconds" [level=4]': "Playwright #40 Repeat Test in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "45 Playwright #41 Auto Retry when Test Failed in Playwright 6 minutes, 34 seconds Testers Talk"':
+    - /url: /watch?v=r3TCpZs9Cn8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=45&pp=iAQB
+    - text: "45"
+    - 'heading "Playwright #41 Auto Retry when Test Failed in Playwright 6 minutes, 34 seconds" [level=4]': "Playwright #41 Auto Retry when Test Failed in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "46 Playwright #42 Parallel Testing in Playwright 5 minutes, 4 seconds Testers Talk"':
+    - /url: /watch?v=3BDHAnTFa9A&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=46&pp=iAQB
+    - text: "46"
+    - 'heading "Playwright #42 Parallel Testing in Playwright 5 minutes, 4 seconds" [level=4]': "Playwright #42 Parallel Testing in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "47 Playwright #43 Parameterize Tests in Playwright 9 minutes, 33 seconds Testers Talk"':
+    - /url: /watch?v=gkx0Zq-S9vs&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=47&pp=iAQB
+    - text: "47"
+    - 'heading "Playwright #43 Parameterize Tests in Playwright 9 minutes, 33 seconds" [level=4]': "Playwright #43 Parameterize Tests in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "48 Playwright #44 Visual Comparison in Playwright | Visual Testing Images Comparison 9 minutes, 57 seconds Testers Talk"':
+    - /url: /watch?v=ELUyoQKAXpE&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=48&pp=iAQB
+    - text: "48"
+    - 'heading "Playwright #44 Visual Comparison in Playwright | Visual Testing Images Comparison 9 minutes, 57 seconds" [level=4]': "Playwright #44 Visual Comparison in Playwright | Visual Testing Images Comparison"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "49 Playwright #45 Chapter04 Introduction 1 minute, 12 seconds Testers Talk"':
+    - /url: /watch?v=TiwqpXYwtfg&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=49&pp=iAQB
+    - text: "49"
+    - 'heading "Playwright #45 Chapter04 Introduction 1 minute, 12 seconds" [level=4]': "Playwright #45 Chapter04 Introduction"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "50 Playwright #46 Env Configurations in Playwright 11 minutes, 23 seconds Testers Talk"':
+    - /url: /watch?v=Zq11KhZd8jU&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=50&pp=iAQB
+    - text: "50"
+    - 'heading "Playwright #46 Env Configurations in Playwright 11 minutes, 23 seconds" [level=4]': "Playwright #46 Env Configurations in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "51 Playwright #47 Data Driven Testing using JSON File in Playwright 11 minutes, 27 seconds Testers Talk"':
+    - /url: /watch?v=pCiWGYzJfSY&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=51&pp=iAQB
+    - text: "51"
+    - 'heading "Playwright #47 Data Driven Testing using JSON File in Playwright 11 minutes, 27 seconds" [level=4]': "Playwright #47 Data Driven Testing using JSON File in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "52 Playwright #48 Data Driven Testing using CSV File in Playwright 13 minutes, 41 seconds Testers Talk"':
+    - /url: /watch?v=AHaAO7AY_Nw&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=52&pp=iAQB
+    - text: "52"
+    - 'heading "Playwright #48 Data Driven Testing using CSV File in Playwright 13 minutes, 41 seconds" [level=4]': "Playwright #48 Data Driven Testing using CSV File in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "53 Playwright #49 Run Playwright Tests on Different Environments QA STAGE DEV & PROD 13 minutes, 30 seconds Testers Talk"':
+    - /url: /watch?v=vi0xxnaVeos&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=53&pp=iAQB
+    - text: "53"
+    - 'heading "Playwright #49 Run Playwright Tests on Different Environments QA STAGE DEV & PROD 13 minutes, 30 seconds" [level=4]': "Playwright #49 Run Playwright Tests on Different Environments QA STAGE DEV & PROD"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "54 Playwright #50 Page Object Model in Playwright 30 minutes Testers Talk"':
+    - /url: /watch?v=T1-BxVD34bE&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=54&pp=iAQB
+    - text: "54"
+    - 'heading "Playwright #50 Page Object Model in Playwright 30 minutes" [level=4]': "Playwright #50 Page Object Model in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "55 Playwright #51 Video Recording in Playwright 8 minutes, 37 seconds Testers Talk"':
+    - /url: /watch?v=cjEabtuKQG8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=55&pp=iAQB
+    - text: "55"
+    - 'heading "Playwright #51 Video Recording in Playwright 8 minutes, 37 seconds" [level=4]': "Playwright #51 Video Recording in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "56 Playwright #52 Maximize Full Screen Browser in Playwright 3 minutes, 15 seconds Testers Talk"':
+    - /url: /watch?v=SQisY9urSMQ&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=56&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "56"
+    - 'heading "Playwright #52 Maximize Full Screen Browser in Playwright 3 minutes, 15 seconds" [level=4]': "Playwright #52 Maximize Full Screen Browser in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "57 Playwright API Testing #53 Chapter05 Introduction 2 minutes, 1 second Testers Talk"':
+    - /url: /watch?v=btTuMik9c_c&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=57&pp=iAQB
+    - text: "57"
+    - 'heading "Playwright API Testing #53 Chapter05 Introduction 2 minutes, 1 second" [level=4]': "Playwright API Testing #53 Chapter05 Introduction"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "58 Playwright API Testing #54 Setup Playwright API Testing 4 minutes, 21 seconds Testers Talk"':
+    - /url: /watch?v=-hBnQVtfrqk&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=58&pp=iAQB
+    - text: "58"
+    - 'heading "Playwright API Testing #54 Setup Playwright API Testing 4 minutes, 21 seconds" [level=4]': "Playwright API Testing #54 Setup Playwright API Testing"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "59 Playwright API Testing #55 POST API Request using Static Request Body 9 minutes, 9 seconds Testers Talk"':
+    - /url: /watch?v=yfQXwALSWxQ&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=59&pp=iAQB
+    - text: "59"
+    - 'heading "Playwright API Testing #55 POST API Request using Static Request Body 9 minutes, 9 seconds" [level=4]': "Playwright API Testing #55 POST API Request using Static Request Body"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "60 Playwright API Testing #56 Assertion | Validate Status Code | JSON API Response 10 minutes, 11 seconds Testers Talk"':
+    - /url: /watch?v=b_z5o9Easg8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=60&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "60"
+    - 'heading "Playwright API Testing #56 Assertion | Validate Status Code | JSON API Response 10 minutes, 11 seconds" [level=4]': "Playwright API Testing #56 Assertion | Validate Status Code | JSON API Response"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "61 Playwright API Testing #57 POST API Request using Static JSON File 5 minutes, 42 seconds Testers Talk"':
+    - /url: /watch?v=GRSTmxTrPSk&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=61&pp=iAQB
+    - text: "61"
+    - 'heading "Playwright API Testing #57 POST API Request using Static JSON File 5 minutes, 42 seconds" [level=4]': "Playwright API Testing #57 POST API Request using Static JSON File"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "62 Playwright API Testing #58 POST API Request using Dynamic Request Body 11 minutes, 39 seconds Testers Talk"':
+    - /url: /watch?v=XdeuRTUrdbU&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=62&pp=iAQB
+    - text: "62"
+    - 'heading "Playwright API Testing #58 POST API Request using Dynamic Request Body 11 minutes, 39 seconds" [level=4]': "Playwright API Testing #58 POST API Request using Dynamic Request Body"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "63 Playwright API Testing #59 POST API Request using Dynamic JSON File 12 minutes, 34 seconds Testers Talk"':
+    - /url: /watch?v=QG9Lk95a5Yw&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=63&pp=iAQB
+    - text: "63"
+    - 'heading "Playwright API Testing #59 POST API Request using Dynamic JSON File 12 minutes, 34 seconds" [level=4]': "Playwright API Testing #59 POST API Request using Dynamic JSON File"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "64 Playwright API Testing #60 GET API Request in Playwright 8 minutes, 45 seconds Testers Talk"':
+    - /url: /watch?v=R1dOOKXp5x8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=64&pp=iAQB
+    - text: "64"
+    - 'heading "Playwright API Testing #60 GET API Request in Playwright 8 minutes, 45 seconds" [level=4]': "Playwright API Testing #60 GET API Request in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "65 Playwright API Testing #61 Query Parameters in Playwright 7 minutes, 28 seconds Testers Talk"':
+    - /url: /watch?v=cJ6pTKk0Zc8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=65&pp=iAQB
+    - text: "65"
+    - 'heading "Playwright API Testing #61 Query Parameters in Playwright 7 minutes, 28 seconds" [level=4]': "Playwright API Testing #61 Query Parameters in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "66 Playwright API Testing #62 PUT API Request | API Chaining 18 minutes Testers Talk"':
+    - /url: /watch?v=E8XYmzgqPpU&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=66&pp=iAQB
+    - text: "66"
+    - 'heading "Playwright API Testing #62 PUT API Request | API Chaining 18 minutes" [level=4]': "Playwright API Testing #62 PUT API Request | API Chaining"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "67 Playwright API Testing #63 PATCH API Request in Playwright 9 minutes, 12 seconds Testers Talk"':
+    - /url: /watch?v=3VFgU2i2_t0&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=67&pp=iAQB
+    - text: "67"
+    - 'heading "Playwright API Testing #63 PATCH API Request in Playwright 9 minutes, 12 seconds" [level=4]': "Playwright API Testing #63 PATCH API Request in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "68 Playwright API Testing #64 DELETE API Request in Playwright 9 minutes, 6 seconds Testers Talk"':
+    - /url: /watch?v=0IsHFiELmV8&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=68&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "68"
+    - 'heading "Playwright API Testing #64 DELETE API Request in Playwright 9 minutes, 6 seconds" [level=4]': "Playwright API Testing #64 DELETE API Request in Playwright"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "69 Playwright #65 Allure Report with Playwright | Screenshot | Videos | Traces 11 minutes, 26 seconds Testers Talk"':
+    - /url: /watch?v=TY1ANl0mzPg&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=69&pp=iAQB
+    - text: "69"
+    - 'heading "Playwright #65 Allure Report with Playwright | Screenshot | Videos | Traces 11 minutes, 26 seconds" [level=4]': "Playwright #65 Allure Report with Playwright | Screenshot | Videos | Traces"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "70 #66 Create Repository in Azure DevOps 6 minutes, 59 seconds Testers Talk"':
+    - /url: /watch?v=5XdGybA392I&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=70&pp=iAQB
+    - text: "70"
+    - heading "#66 Create Repository in Azure DevOps 6 minutes, 59 seconds" [level=4]: "#66 Create Repository in Azure DevOps"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "71 #67 Create Pipeline in Azure DevOps 12 minutes, 10 seconds Testers Talk"':
+    - /url: /watch?v=CZgAvpF3_fI&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=71&pp=iAQB
+    - text: "71"
+    - heading "#67 Create Pipeline in Azure DevOps 12 minutes, 10 seconds" [level=4]: "#67 Create Pipeline in Azure DevOps"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "72 #68 Publish Pipeline Artifacts in Azure DevOps 7 minutes, 19 seconds Testers Talk"':
+    - /url: /watch?v=zc5I4tbsaPo&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=72&pp=iAQB
+    - text: "72"
+    - heading "#68 Publish Pipeline Artifacts in Azure DevOps 7 minutes, 19 seconds" [level=4]: "#68 Publish Pipeline Artifacts in Azure DevOps"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "73 #69 Publish Test Results in Azure DevOps Pipeline 6 minutes, 27 seconds Testers Talk"':
+    - /url: /watch?v=ihmZyYDMaeA&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=73&pp=iAQB
+    - text: "73"
+    - heading "#69 Publish Test Results in Azure DevOps Pipeline 6 minutes, 27 seconds" [level=4]: "#69 Publish Test Results in Azure DevOps Pipeline"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "74 Playwright #70 Create Azure DevOps Pipeline without YAML File 8 minutes, 11 seconds Testers Talk"':
+    - /url: /watch?v=A10_t3Ht0kg&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=74&pp=iAQB
+    - text: "74"
+    - 'heading "Playwright #70 Create Azure DevOps Pipeline without YAML File 8 minutes, 11 seconds" [level=4]': "Playwright #70 Create Azure DevOps Pipeline without YAML File"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "75 Playwright #71 Azure DevOps Pipeline - Adding Playwright Report 4 minutes, 55 seconds Testers Talk"':
+    - /url: /watch?v=Rz9rSn1b73E&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=75&pp=iAQB
+    - text: "75"
+    - 'heading "Playwright #71 Azure DevOps Pipeline - Adding Playwright Report 4 minutes, 55 seconds" [level=4]': "Playwright #71 Azure DevOps Pipeline - Adding Playwright Report"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "76 Playwright #72 Azure DevOps Pipeline - Publish Test Results 6 minutes, 31 seconds Testers Talk"':
+    - /url: /watch?v=g6yczRT_CgM&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=76&pp=iAQB
+    - text: "76"
+    - 'heading "Playwright #72 Azure DevOps Pipeline - Publish Test Results 6 minutes, 31 seconds" [level=4]': "Playwright #72 Azure DevOps Pipeline - Publish Test Results"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "77 Playwright #73 How to Run Only Changed Spec or Test Files in Playwright Since Last GIT Commit 10 minutes, 23 seconds Testers Talk"':
+    - /url: /watch?v=3w_FS4N4Ee4&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=77&pp=iAQB0gcJCRAIAYcqIYzv
+    - text: "77"
+    - 'heading "Playwright #73 How to Run Only Changed Spec or Test Files in Playwright Since Last GIT Commit 10 minutes, 23 seconds" [level=4]': "Playwright #73 How to Run Only Changed Spec or Test Files in Playwright Since Last GIT Commit"
+    - text: Testers Talk
+  - button "Action menu"
+  - 'link "78 Playwright #74 How to Run Only Failed Tests in Playwright Automation Framework 8 minutes, 28 seconds Testers Talk"':
+    - /url: /watch?v=Ojgt8m5UWvM&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=78&pp=iAQB
+    - text: "78"
+    - 'heading "Playwright #74 How to Run Only Failed Tests in Playwright Automation Framework 8 minutes, 28 seconds" [level=4]': "Playwright #74 How to Run Only Failed Tests in Playwright Automation Framework"
+    - text: Testers Talk
+  - button "Action menu"
+  - link "79 Playwright with JavaScript Automation Testing Part01 | Playwright Testing Tutorial 1 hour, 59 minutes Testers Talk":
+    - /url: /watch?v=UtFEaHxWd7s&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=79&pp=iAQB
+    - text: "79"
+    - heading "Playwright with JavaScript Automation Testing Part01 | Playwright Testing Tutorial 1 hour, 59 minutes" [level=4]: Playwright with JavaScript Automation Testing Part01 | Playwright Testing Tutorial
+    - text: Testers Talk
+  - button "Action menu"
+  - link "80 Playwright with JavaScript Automation Testing Part02 | Playwright Testing Tutorial 2 hours, 29 minutes Testers Talk":
+    - /url: /watch?v=Y10Yrtt1j6I&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=80&pp=iAQB
+    - text: "80"
+    - heading "Playwright with JavaScript Automation Testing Part02 | Playwright Testing Tutorial 2 hours, 29 minutes" [level=4]: Playwright with JavaScript Automation Testing Part02 | Playwright Testing Tutorial
+    - text: Testers Talk
+  - button "Action menu"
+  - link "81 Playwright with JavaScript Automation Testing Part03 | Playwright Testing Tutorial 52 minutes Testers Talk":
+    - /url: /watch?v=g-NwDhipEOY&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=81&pp=iAQB
+    - text: "81"
+    - heading "Playwright with JavaScript Automation Testing Part03 | Playwright Testing Tutorial 52 minutes" [level=4]: Playwright with JavaScript Automation Testing Part03 | Playwright Testing Tutorial
+    - text: Testers Talk
+  - button "Action menu"
+  - link "82 Playwright with JavaScript Automation Testing Part04 | Playwright Testing Tutorial 1 hour, 33 minutes Testers Talk":
+    - /url: /watch?v=6uiW4WHh69A&list=PLUeDIlio4THEgPRVJRqZRS8uw8hhVNQCM&index=82&pp=iAQB
+    - text: "82"
+    - heading "Playwright with JavaScript Automation Testing Part04 | Playwright Testing Tutorial 1 hour, 33 minutes" [level=4]: Playwright with JavaScript Automation Testing Part04 | Playwright Testing Tutorial
+    - text: Testers Talk
+  - button "Action menu"
+  - link "Neck Pain? Get 20% Off Today":
+    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CaQV31mABa-3tD72I88EP1oetyQrnx9KRiwG-7OSXtRZkEAEgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB5avQtz-pApMs8k4VLEc-qAMEyAMKqgTYAk_QXvSsRhkOLwKvyHGLQ78k_TY_j1NOR5GoxKlBz7r_UugYl4CUK8JPDAjTUDvRKWNTmXBkPUlJS16tgMCguqtZOLK_epWbvXLx4k2o60RSUwLIopBziUMzD5uhDh4xsBCcLxwXc9jtksvX4eRyzTmQTWRAP4Y-d6W5aVSnDMUK6j5cxSp1L2LgLQPkgAtRshqMnJ-CNuiknbAVdZbswNAHKxfmcmbvfy8QuM0l7XSwED7r5hNU1EEr-ttbKqtzn7CDpMwPnQ6ed8j_I47_X7GV3cAJBcn8BbyHTYg7VI95b7EKfE1EYym4FICr0y_EJVopj5ESsDdN_9t3dN_0BBb4ir3PjWJ-eq98hbXtwPgn7ANfRln3ujuK5JbQcL1I6JQni5_51I6itTzr-R91sp1THSSuVEIG8DkG4_vnqh7bcGAZUyQK2Wsm7UwyXNm6u_m4_T9XesoriAX7w7SzW5IFCggTaAJ414usrRqgBm6AB-XjoJcakAcEqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH_K-xAqgHvtmxAqgHv9mxAqgHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAtIILgiAQRABGF4yAoICOg-AQoDAgICAgICAAqqAgBhI2aDSNVAUWOia9b7cmJgDYAHyCB9jYS15dC1ob3N0LXB1Yi05NjA5NTkzODcxNTAzMDI1mgkmaHR0cHM6Ly9saXRlbWVkLmNvLmluL3Byb2R1Y3RzL2N1cmFwb2SxCXapg-kjYUQmyAkAyAmKApgLAaELYFRhkBWClkm6CzoIARAFGAQgCCgBMBpAAUgAWE5gAGgAcAGIAQCYAQGiAQgKAKgCAdgCAtgBAYACAYgCBboDBXZpc2lu0AsSogxDKgYKBPDfsQJiGQoXY29tLmxpdGVtZWQuY3VyYXBvZC5hcHBqGQoXY29tLmxpdGVtZWQuY3VyYXBvZC5hcHB4AIgBANIMAhAB2gwlCgoQoIGUwL7BgbZDEgIBAxoNGPvDtLNbIJOOhJX0BUABSgIQH5oNARKqDQJJTsgNAdINvwFodHRwczovL2xpdGVtZWQuY28uaW4vcHJvZHVjdHMvY3VyYXBvZD91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPXBhaWQmdXRtX2NhbXBhaWduPTI0NTM1NDQxOTE1JnV0bV9jb250ZW50PTIwMjk4MTMxMjI3NSZ1dG1fdGVybT0mZ2FkaWQ9ODMyMzM2NjMwOTg1JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yNDUzNTQ0MTkxNbgT____________AYgUArAUAcAVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRfwOD1P3JOl8boXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=EAIaIQobChMI7bD1vtyYmAMVPcQ8Ah3WQyupEAEYASAAEgJevvD_BwE&num=1&cid=CAASwgHkaF_rO6DipPL6Fqp5c6hbCr_HWpF1ROzqtXj44lvd7Tu0Lf40uasvMBSpJhvqK1_wHLk8En4bIPqIgKLEjgn5OC1dtJKoO_HC_1Fbtp18E7x8ou5tdCYh5MblQfcbCAzHAdVG9aJlTjNM_DB7gYJJp61BZnB_O8jqMTPUkNmtLclYa9wtSkqlIGu9VGrCHp5XWmA2JRxSMf1VKBEy0mikAAYRGXdIlyYYfHF1vIwOHLxlHOBbvuybOkxNMi-tyLNcPQ&sig=AOD64_17tqpUZerBnGW8QUr8K4KQYiaLYA&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+  - 'link "Black Friday: 20% off. Drug-free light therapy that eases neck pain in 2-3 sessions"':
+    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CaQV31mABa-3tD72I88EP1oetyQrnx9KRiwG-7OSXtRZkEAEgAGDl0uaDvA6CARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB5avQtz-pApMs8k4VLEc-qAMEyAMKqgTYAk_QXvSsRhkOLwKvyHGLQ78k_TY_j1NOR5GoxKlBz7r_UugYl4CUK8JPDAjTUDvRKWNTmXBkPUlJS16tgMCguqtZOLK_epWbvXLx4k2o60RSUwLIopBziUMzD5uhDh4xsBCcLxwXc9jtksvX4eRyzTmQTWRAP4Y-d6W5aVSnDMUK6j5cxSp1L2LgLQPkgAtRshqMnJ-CNuiknbAVdZbswNAHKxfmcmbvfy8QuM0l7XSwED7r5hNU1EEr-ttbKqtzn7CDpMwPnQ6ed8j_I47_X7GV3cAJBcn8BbyHTYg7VI95b7EKfE1EYym4FICr0y_EJVopj5ESsDdN_9t3dN_0BBb4ir3PjWJ-eq98hbXtwPgn7ANfRln3ujuK5JbQcL1I6JQni5_51I6itTzr-R91sp1THSSuVEIG8DkG4_vnqh7bcGAZUyQK2Wsm7UwyXNm6u_m4_T9XesoriAX7w7SzW5IFCggTaAJ414usrRqgBm6AB-XjoJcakAcEqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH_K-xAqgHvtmxAqgHv9mxAqgHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxAtIILgiAQRABGF4yAoICOg-AQoDAgICAgICAAqqAgBhI2aDSNVAUWOia9b7cmJgDYAHyCB9jYS15dC1ob3N0LXB1Yi05NjA5NTkzODcxNTAzMDI1mgkmaHR0cHM6Ly9saXRlbWVkLmNvLmluL3Byb2R1Y3RzL2N1cmFwb2SxCXapg-kjYUQmyAkAyAmKApgLAaELYFRhkBWClkm6CzoIARAFGAQgCCgBMBpAAUgAWE5gAGgAcAGIAQCYAQGiAQgKAKgCAdgCAtgBAYACAYgCBboDBXZpc2lu0AsSogxDKgYKBPDfsQJiGQoXY29tLmxpdGVtZWQuY3VyYXBvZC5hcHBqGQoXY29tLmxpdGVtZWQuY3VyYXBvZC5hcHB4AIgBANIMAhAB2gwlCgoQoIGUwL7BgbZDEgIBAxoNGPvDtLNbIJOOhJX0BUABSgIQH5oNARKqDQJJTsgNAdINvwFodHRwczovL2xpdGVtZWQuY28uaW4vcHJvZHVjdHMvY3VyYXBvZD91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPXBhaWQmdXRtX2NhbXBhaWduPTI0NTM1NDQxOTE1JnV0bV9jb250ZW50PTIwMjk4MTMxMjI3NSZ1dG1fdGVybT0mZ2FkaWQ9ODMyMzM2NjMwOTg1JmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yNDUzNTQ0MTkxNbgT____________AYgUArAUAcAVgYCAQNAVAdgVAZgWAeIWAggBgBcBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBqRfwOD1P3JOl8boXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=EAIaIQobChMI7bD1vtyYmAMVPcQ8Ah3WQyupEAEYASAAEgJevvD_BwE&num=1&cid=CAASwgHkaF_rO6DipPL6Fqp5c6hbCr_HWpF1ROzqtXj44lvd7Tu0Lf40uasvMBSpJhvqK1_wHLk8En4bIPqIgKLEjgn5OC1dtJKoO_HC_1Fbtp18E7x8ou5tdCYh5MblQfcbCAzHAdVG9aJlTjNM_DB7gYJJp61BZnB_O8jqMTPUkNmtLclYa9wtSkqlIGu9VGrCHp5XWmA2JRxSMf1VKBEy0mikAAYRGXdIlyYYfHF1vIwOHLxlHOBbvuybOkxNMi-tyLNcPQ&sig=AOD64_17tqpUZerBnGW8QUr8K4KQYiaLYA&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+  - text: Sponsored · Curapod By Litemed
+  - button "My Ad Center"
+  - heading "Playwright with TypeScript Full Course (6+ Hours) | Beginner to Advanced | Automation Testing 2026 6 hours, 20 minutes" [level=3]:
+    - link "Playwright with TypeScript Full Course (6+ Hours) | Beginner to Advanced | Automation Testing 2026 6 hours, 20 minutes":
+      - /url: /watch?v=0kWTkqEdSwU
+      - text: Playwright with TypeScript Full Course (6+ Hours) | Beginner to Advanced | Automation Testing 2026
+  - group: Playwright and Python AI ML Automation Testing
+  - group: 38K 4mo ago
+  - button "More actions"
+  - heading "Playwright Automation Full Course for Beginners | Build Production Level Framework from Scratch 3 hours, 32 minutes" [level=3]:
+    - link "Playwright Automation Full Course for Beginners | Build Production Level Framework from Scratch 3 hours, 32 minutes":
+      - /url: /watch?v=bP3M7vCGT4g
+      - text: Playwright Automation Full Course for Beginners | Build Production Level Framework from Scratch
+  - group: Develop with Aakash
+  - group: 48K 2mo ago
+  - button "More actions"
+  - heading "Part 1 - Top 20 Playwright Interview Questions & Answers (JS/TS) 2026 44 minutes" [level=3]:
+    - link "Part 1 - Top 20 Playwright Interview Questions & Answers (JS/TS) 2026 44 minutes":
+      - /url: /watch?v=TT7GB0lxru0&pp=ugUEEgJlbg%3D%3D
+      - text: Part 1 - Top 20 Playwright Interview Questions & Answers (JS/TS) 2026
+  - group: Rahul Shetty Academy
+  - group: 158K 3mo ago
+  - button "More actions"
+  - heading "Agentic AI Full Course Free | Complete Agentic AI Course 2026 | Intellipaat 8 hours, 7 minutes" [level=3]:
+    - link "Agentic AI Full Course Free | Complete Agentic AI Course 2026 | Intellipaat 8 hours, 7 minutes":
+      - /url: /watch?v=jMzSOFNmcsE
+      - text: Agentic AI Full Course Free | Complete Agentic AI Course 2026 | Intellipaat
+  - group: Intellipaat
+  - group: 21K 4d ago
+  - button "More actions"
+  - 'heading "AI Test Automation Full Course: Playwright MCP, Copilot, UI/API, Performance Testing & CI/CD 1 hour, 14 minutes" [level=3]':
+    - 'link "AI Test Automation Full Course: Playwright MCP, Copilot, UI/API, Performance Testing & CI/CD 1 hour, 14 minutes"':
+      - /url: /watch?v=zORsdb_dW2A&pp=ugUEEgJlbg%3D%3D
+      - text: "AI Test Automation Full Course: Playwright MCP, Copilot, UI/API, Performance Testing & CI/CD"
+  - group: Chanukya AI
+  - group: 6K 1mo ago
+  - button "More actions"
+  - heading "Playwright Automation Tutorial for Beginners from Scratch 8 hours, 17 minutes" [level=3]:
+    - link "Playwright Automation Tutorial for Beginners from Scratch 8 hours, 17 minutes":
+      - /url: /watch?v=pq20Gd4LXeI
+      - text: Playwright Automation Tutorial for Beginners from Scratch
+  - group: Mukesh otwani
+  - group: 346K 2y ago
+  - button "More actions"
+  - heading "Playwright Beginner Tutorials" [level=3]:
+    - link "Playwright Beginner Tutorials":
+      - /url: /watch?v=4_m3HsaNwOE&list=PLhW3qG5bs-L9sJKoT1LC5grGT77sfW0Z8
+  - group:
+    - link "Automation Step by Step":
+      - /url: /@RaghavPal
+    - link "Course":
+      - /url: /@RaghavPal
+  - group:
+    - link "View full course":
+      - /url: /playlist?list=PLhW3qG5bs-L9sJKoT1LC5grGT77sfW0Z8
+  - button "More actions"
+  - heading "Modern E2E Testing with Playwright and AI 54 minutes" [level=3]:
+    - link "Modern E2E Testing with Playwright and AI 54 minutes":
+      - /url: /watch?v=emUaq9FPIcc
+      - text: Modern E2E Testing with Playwright and AI
+  - group: Checkly
+  - group: 66K 1y ago
+  - button "More actions"
+  - heading "Playwright MCP Master Class 🚀 | Playwright + TypeScript + GitHub Copilot 1 hour, 40 minutes" [level=3]:
+    - link "Playwright MCP Master Class 🚀 | Playwright + TypeScript + GitHub Copilot 1 hour, 40 minutes":
+      - /url: /watch?v=bAiBtxa6j0I&pp=ugUEEgJlbg%3D%3D
+      - text: Playwright MCP Master Class 🚀 | Playwright + TypeScript + GitHub Copilot
+  - group: SDET- QA
+  - group: 104K 3mo ago
+  - button "More actions"
+  - heading "Playwright C# .NET Tutorial | Learn Automation Testing from Scratch (Part 1) 1 hour, 16 minutes" [level=3]:
+    - link "Playwright C# .NET Tutorial | Learn Automation Testing from Scratch (Part 1) 1 hour, 16 minutes":
+      - /url: /watch?v=EYH19kRWoSo&pp=ugUEEgJlbg%3D%3D
+      - text: Playwright C# .NET Tutorial | Learn Automation Testing from Scratch (Part 1)
+  - group: Automation Step by Step
+  - group: 3.5K 3d ago
+  - button "More actions"
+  - 'heading "Playwright MiniProject: End-to-End Automation with the To-do App (Best Practices) 🔥 40 minutes" [level=3]':
+    - 'link "Playwright MiniProject: End-to-End Automation with the To-do App (Best Practices) 🔥 40 minutes"':
+      - /url: /watch?v=5wSztvWhx14&pp=ugUEEgJlbg%3D%3D
+      - text: "Playwright MiniProject: End-to-End Automation with the To-do App (Best Practices) 🔥"
+  - group: Automation Step by Step
+  - group: 158K 1y ago
+  - button "More actions"
+  - heading "JavaScript for Automation Testers 🚀 Complete Crash Course for Playwright & Cypress 1 hour, 46 minutes" [level=3]:
+    - link "JavaScript for Automation Testers 🚀 Complete Crash Course for Playwright & Cypress 1 hour, 46 minutes":
+      - /url: /watch?v=CoREdbvtGkU&pp=ugUEEgJlbtIHCQkQCAGHKiGM7w%3D%3D
+      - text: JavaScript for Automation Testers 🚀 Complete Crash Course for Playwright & Cypress
+  - group: WishInfinite
+  - group: 40K 8mo ago
+  - button "More actions"
+  - heading "What is CI/CD Pipeline? | Simply Explained by Shradha Ma'am 18 minutes" [level=3]:
+    - link "What is CI/CD Pipeline? | Simply Explained by Shradha Ma'am 18 minutes":
+      - /url: /watch?v=gLptmcuCx6Q
+      - text: What is CI/CD Pipeline? | Simply Explained by Shradha Ma'am
+  - group: Apna College
+  - group: 1.1M 1y ago
+  - button "More actions"
+  - heading "Playwright Test Agents Masterclass 🚀 | Planner, Generator & Healer | TypeScript + GitHub Copilot 59 minutes" [level=3]:
+    - link "Playwright Test Agents Masterclass 🚀 | Planner, Generator & Healer | TypeScript + GitHub Copilot 59 minutes":
+      - /url: /watch?v=Vs7Lg3dzSso&pp=ugUEEgJlbg%3D%3D
+      - text: Playwright Test Agents Masterclass 🚀 | Planner, Generator & Healer | TypeScript + GitHub Copilot
+  - group: SDET- QA
+  - group: 46K 3mo ago
+  - button "More actions"
+  - heading "The Power of Brahma Muhurta | Why Successful People Wake Up Early | Science Behind Waking Up Early 32 minutes" [level=3]:
+    - link "The Power of Brahma Muhurta | Why Successful People Wake Up Early | Science Behind Waking Up Early 32 minutes":
+      - /url: /watch?v=QMjFlVvJwmY&pp=0gcJCRAIAYcqIYzv
+      - text: The Power of Brahma Muhurta | Why Successful People Wake Up Early | Science Behind Waking Up Early
+  - group: Streams of Wisdom
+  - group: 1.1M 4mo ago
+  - button "More actions"
+  - heading "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial 8 hours, 55 minutes" [level=3]:
+    - link "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial 8 hours, 55 minutes":
+      - /url: /watch?v=788GvvcfwTY
+      - text: "#1 Playwright Automation Using TypeScript Full Course 2026 | Playwright TypeScript Beginner Tutorial"
+  - group: Testers Talk
+  - group: 294K 1y ago
+  - button "More actions"
+  - heading "KL Rahul's Hard-Fought 136 | 1st Test Day 3 | Hindi | Highlights | India Tour of New Zealand 2026 20 minutes" [level=3]:
+    - link "KL Rahul's Hard-Fought 136 | 1st Test Day 3 | Hindi | Highlights | India Tour of New Zealand 2026 20 minutes":
+      - /url: /watch?v=PjMPq5BGV8s
+      - text: KL Rahul's Hard-Fought 136 | 1st Test Day 3 | Hindi | Highlights | India Tour of New Zealand 2026
+  - group: Sony Sports Network
+  - group: 503K 1h ago
+  - button "More actions"
+  - heading "Playwright Automation with TypeScript | LIVE Demo & Introduction to Playwright & It's Features 1 hour, 3 minutes" [level=3]:
+    - link "Playwright Automation with TypeScript | LIVE Demo & Introduction to Playwright & It's Features 1 hour, 3 minutes":
+      - /url: /watch?v=5EDP-ff708Y&pp=ugUEEgJlbg%3D%3D
+      - text: Playwright Automation with TypeScript | LIVE Demo & Introduction to Playwright & It's Features
+  - group: SDET- QA
+  - group: 75K 1y ago
+  - button "More actions"
+  - heading "Playwright Tutorial Java Full Course in One Shot 2 hours, 33 minutes" [level=3]:
+    - link "Playwright Tutorial Java Full Course in One Shot 2 hours, 33 minutes":
+      - /url: /watch?v=iPk4TApJafg
+      - text: Playwright Tutorial Java Full Course in One Shot
+  - group: The Testing Academy
+  - group: 29K 3y ago
+  - button "More actions"
+  - 'heading "Playwright Java Tutorial: Learn To Use Playwright With Java (In 5 Hours)! 5 hours, 2 minutes" [level=3]':
+    - 'link "Playwright Java Tutorial: Learn To Use Playwright With Java (In 5 Hours)! 5 hours, 2 minutes"':
+      - /url: /watch?v=MOuzZJJ6cLI
+      - text: "Playwright Java Tutorial: Learn To Use Playwright With Java (In 5 Hours)!"
+  - group: TestMu AI (Formerly LambdaTest)
+  - group: 54K 2y ago
+  - button "More actions"
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | 
+  3  | test.describe('Smoketesting', () => {
+  4  | 
+  5  |     test('Test 1', async ({ page }) => {
+  6  |         await page.goto('https://www.youtube.com/');
+  7  |         await page.getByRole('combobox', { name: 'Search' }).click();
+  8  |         await page.getByRole('combobox', { name: 'Search' }).fill('playwright by testers talk');
+  9  |         await page.getByRole('combobox', { name: 'Search' }).press('Enter');
+  10 |         await page.getByRole('link', { name: 'Playwright by Testers Talk ✅' }).click();
+  11 |         await expect(page.getByRole('link', { name: 'Playwright by Testers Talk ✅' })).toBeVisible();
+  12 |     })
+  13 | 
+  14 | })
+  15 | test.describe('Regressiontesting', () => {
+  16 | 
+  17 |     test('Test 2', async ({ page }) => {
+  18 |         await page.goto('https://www.youtube.com/');
+  19 |         await page.getByRole('combobox', { name: 'Search' }).click();
+  20 |         await page.getByRole('combobox', { name: 'Search' }).fill('playwright by testers talk');
+  21 |         await page.getByRole('combobox', { name: 'Search' }).press('Enter');
+  22 |         await page.getByRole('link', { name: 'Playwright by Testers Talk ✅' }).click();
+  23 |         await expect(page.getByRole('link', { name: 'Playwright by Testers Talk ✅' })).toBeVisible();
+  24 |     });
+  25 | 
+  26 |     test('Test 3', async ({ page }) => {
+  27 |         await page.goto('https://www.youtube.com/');
+  28 |         await page.getByRole('combobox', { name: 'Search' }).click();
+  29 |         await page.getByRole('combobox', { name: 'Search' }).fill('playwright by testers talk');
+  30 |         await page.getByRole('combobox', { name: 'Search' }).press('Enter');
+  31 |         await page.getByRole('link', { name: 'Playwright by Testers Talk ✅' }).click();
+  32 |         await expect(page.getByRole('link', { name: 'Playwright by Testers Talk ✅' })).toBeVisible();
+  33 |     });
+  34 | 
+  35 | 
+  36 |     test('Test 4', async ({ page }) => {
+  37 |         await page.goto('https://www.youtube.com/');
+  38 |         await page.getByRole('combobox', { name: 'Search' }).click();
+  39 |         await page.getByRole('combobox', { name: 'Search' }).fill('playwright by testers talk');
+  40 |         await page.getByRole('combobox', { name: 'Search' }).press('Enter');
+  41 |         await page.getByRole('link', { name: 'Playwright by Testers Talk ✅' }).click();
+> 42 |         await expect(page.getByRole('link', { name: 'Playwright bby Testers Talk ✅' })).toBeVisible();
+     |                                                                                         ^ Error: expect(locator).toBeVisible() failed
+  43 |     })
+  44 | });
+  45 | 
+  46 | 
+  47 | 
+  48 | 
+```

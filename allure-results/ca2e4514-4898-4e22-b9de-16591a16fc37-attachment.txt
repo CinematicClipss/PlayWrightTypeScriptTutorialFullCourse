@@ -1,0 +1,14 @@
+POST API Response : {
+  "bookingid": 1310,
+  "booking": {
+    "firstname": "Penelope",
+    "lastname": "Reichert",
+    "totalprice": 5076,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-01-01",
+      "checkout": "2027-01-01"
+    },
+    "additionalneeds": "super bowls"
+  }
+}
