@@ -18,7 +18,7 @@ test('Test 2', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Playwright by Testers Talk ✅' })).toBeVisible();
 });
 
-test.only('Test 3', async ({ page }) => {
+test('Test 3', async ({ page }) => {
   await page.goto('https://www.youtube.com/');
   await page.getByRole('combobox', { name: 'Search' }).click();
   await page.getByRole('combobox', { name: 'Search' }).fill('playwright by testers talk');
